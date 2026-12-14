@@ -1,0 +1,188 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   AIKA - TAILWIND CSS V4
+   Islamic Academic Modern Design System
+   ========================================= */
+
+/* Deteksi class Tailwind dalam proyek PHP */
+@source "../../../views";
+@source "../../../app";
+@source "../../../scr_*/**/*";
+@source "../../../index.php";
+
+/* =========================================
+   THEME COLORS
+   ========================================= */
+
+@theme {
+    /* Surface */
+    --color-surface: #e8fff3;
+    --color-surface-dim: #c9dfd4;
+    --color-surface-bright: #e8fff3;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #e3f9ed;
+    --color-surface-container: #ddf3e8;
+    --color-surface-container-high: #d7ede2;
+    --color-surface-container-highest: #d2e8dc;
+    --color-surface-variant: #d2e8dc;
+    --color-surface-pure: #ffffff;
+    --color-surface-muted: #F8FAF9;
+    --color-surface-border: #E2E8E5;
+
+    /* Text */
+    --color-on-surface: #0c1f18;
+    --color-on-surface-variant: #404943;
+    --color-on-background: #0c1f18;
+    --color-text-dominant: #1E2925;
+    --color-text-muted: #5F736A;
+
+    /* Primary */
+    --color-primary: #00452e;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #1b5e43;
+    --color-on-primary-container: #93d5b3;
+    --color-inverse-primary: #93d4b2;
+    --color-primary-900: #0F382C;
+    --color-primary-700: #1B5E43;
+    --color-primary-600: #237A57;
+    --color-primary-100: #E1EFE8;
+    --color-primary-50: #F2F8F5;
+    --color-primary-fixed: #aef1cd;
+    --color-primary-fixed-dim: #93d4b2;
+    --color-on-primary-fixed: #002114;
+    --color-on-primary-fixed-variant: #075137;
+
+    /* Secondary */
+    --color-secondary: #7e5700;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #fdbb3a;
+    --color-on-secondary-container: #6e4c00;
+    --color-secondary-fixed: #ffdeab;
+    --color-secondary-fixed-dim: #fdbb3a;
+    --color-on-secondary-fixed: #271900;
+    --color-on-secondary-fixed-variant: #5f4100;
+
+    /* Gold accent */
+    --color-accent-gold-700: #996800;
+    --color-accent-gold-500: #D99B16;
+    --color-accent-gold-100: #FDF3D6;
+
+    /* Tertiary */
+    --color-tertiary: #1b4336;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #335a4d;
+    --color-on-tertiary-container: #a6d0bf;
+    --color-tertiary-fixed: #c1ecda;
+    --color-tertiary-fixed-dim: #a6d0be;
+    --color-on-tertiary-fixed: #002117;
+    --color-on-tertiary-fixed-variant: #274e41;
+
+    /* Status */
+    --color-success-600: #1A7F48;
+    --color-success-50: #EDF9F1;
+    --color-warning-600: #B26200;
+    --color-warning-50: #FFF8EB;
+    --color-critical-600: #BA2525;
+    --color-critical-50: #FDF2F2;
+    --color-info-600: #1E658F;
+    --color-info-50: #F0F7FC;
+
+    /* Error */
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+
+    /* Inverse and outline */
+    --color-inverse-surface: #21342d;
+    --color-inverse-on-surface: #e0f6eb;
+    --color-outline: #707973;
+    --color-outline-variant: #bfc9c1;
+    --color-surface-tint: #296a4e;
+    --color-background: #e8fff3;
+
+    /* =====================================
+       BORDER RADIUS
+       ===================================== */
+
+    --radius: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-full: 9999px;
+
+    /* =====================================
+       SPACING
+       ===================================== */
+
+    --spacing-space-xs: 0.25rem;
+    --spacing-space-sm: 0.5rem;
+    --spacing-space-md: 1rem;
+    --spacing-space-lg: 1.5rem;
+    --spacing-space-xl: 2rem;
+    --spacing-gutter: 1.5rem;
+    --spacing-gutter-mobile: 1rem;
+    --spacing-margin: 2rem;
+    --spacing-margin-mobile: 1rem;
+
+    /* =====================================
+       FONT FAMILY
+       ===================================== */
+
+    --font-body-default: "Plus Jakarta Sans", sans-serif;
+    --font-body-strong: "Plus Jakarta Sans", sans-serif;
+    --font-headline-lg: "Plus Jakarta Sans", sans-serif;
+    --font-headline-lg-mobile: "Plus Jakarta Sans", sans-serif;
+    --font-headline-md: "Plus Jakarta Sans", sans-serif;
+    --font-headline-sm: "Plus Jakarta Sans", sans-serif;
+    --font-subheading: "Plus Jakarta Sans", sans-serif;
+    --font-caption: "Plus Jakarta Sans", sans-serif;
+    --font-micro: "Plus Jakarta Sans", sans-serif;
+    --font-label-code: "JetBrains Mono", monospace;
+
+    /* =====================================
+       FONT SIZE
+       ===================================== */
+
+    --text-headline-lg: 32px;
+    --text-headline-lg--line-height: 40px;
+    --text-headline-lg--font-weight: 700;
+
+    --text-headline-lg-mobile: 26px;
+    --text-headline-lg-mobile--line-height: 34px;
+    --text-headline-lg-mobile--font-weight: 700;
+
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 32px;
+    --text-headline-md--font-weight: 600;
+
+    --text-headline-sm: 20px;
+    --text-headline-sm--line-height: 28px;
+    --text-headline-sm--font-weight: 600;
+
+    --text-subheading: 16px;
+    --text-subheading--line-height: 24px;
+    --text-subheading--font-weight: 500;
+
+    --text-body-default: 14px;
+    --text-body-default--line-height: 22px;
+    --text-body-default--font-weight: 400;
+
+    --text-body-strong: 14px;
+    --text-body-strong--line-height: 22px;
+    --text-body-strong--font-weight: 600;
+
+    --text-caption: 12px;
+    --text-caption--line-height: 16px;
+    --text-caption--font-weight: 400;
+
+    --text-label-code: 12px;
+    --text-label-code--line-height: 16px;
+    --text-label-code--font-weight: 500;
+
+    --text-micro: 10px;
+    --text-micro--line-height: 14px;
+    --text-micro--letter-spacing: 0.05em;
+    --text-micro--font-weight: 600;
+}

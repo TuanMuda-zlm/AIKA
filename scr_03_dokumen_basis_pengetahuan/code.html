@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-primary": "#93d4b2", "on-secondary-fixed": "#271900", "secondary-fixed-dim": "#fdbb3a", "info-50": "#F0F7FC", "on-tertiary-container": "#a6d0bf", "warning-50": "#FFF8EB", "on-tertiary": "#ffffff", "info-600": "#1E658F", "error": "#ba1a1a", "surface-container-low": "#e3f9ed", "on-error": "#ffffff", "secondary": "#7e5700", "surface-pure": "#FFFFFF", "text-dominant": "#1E2925", "surface-container-high": "#d7ede2", "tertiary": "#1b4336", "surface-dim": "#c9dfd4", "on-primary-container": "#93d5b3", "on-tertiary-fixed": "#002117", "warning-600": "#B26200", "surface-tint": "#296a4e", "surface-border": "#E2E8E5", "tertiary-container": "#335a4d", "text-muted": "#5F736A", "surface-container-highest": "#d2e8dc", "critical-600": "#BA2525", "surface-muted": "#F8FAF9", "success-50": "#EDF9F1", "primary-50": "#F2F8F5", "on-primary-fixed": "#002114", "surface-variant": "#d2e8dc", "surface-bright": "#e8fff3", "tertiary-fixed-dim": "#a6d0be", "primary-fixed-dim": "#93d4b2", "on-background": "#0c1f18", "secondary-container": "#fdbb3a", "on-secondary": "#ffffff", "primary-100": "#E1EFE8", "primary-600": "#237A57", "surface": "#e8fff3", "critical-50": "#FDF2F2", "error-container": "#ffdad6", "on-surface-variant": "#404943", "tertiary-fixed": "#c1ecda", "primary-container": "#1b5e43", "on-primary": "#ffffff", "outline-variant": "#bfc9c1", "surface-container": "#ddf3e8", "accent-gold-100": "#FDF3D6", "on-surface": "#0c1f18", "inverse-on-surface": "#e0f6eb", "on-secondary-container": "#6e4c00", "surface-container-lowest": "#ffffff", "primary-900": "#0F382C", "on-secondary-fixed-variant": "#5f4100", "primary-fixed": "#aef1cd", "primary-700": "#1B5E43", "outline": "#707973", "accent-gold-700": "#996800", "inverse-surface": "#21342d", "primary": "#00452e", "on-primary-fixed-variant": "#075137", "secondary-fixed": "#ffdeab", "on-tertiary-fixed-variant": "#274e41", "success-600": "#1A7F48", "accent-gold-500": "#D99B16", "on-error-container": "#93000a", "background": "#e8fff3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-mobile": "1rem", "space-xl": "2rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter-mobile": "1rem" }, "fontFamily": { "headline-md": [ "Plus Jakarta Sans" ], "headline-sm": [ "Plus Jakarta Sans" ], "label-code": [ "JetBrains Mono" ], "body-strong": [ "Plus Jakarta Sans" ], "micro": [ "Plus Jakarta Sans" ], "body-default": [ "Plus Jakarta Sans" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "caption": [ "Plus Jakarta Sans" ], "subheading": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ] }, "fontSize": { "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "label-code": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-strong": [ "14px", { "lineHeight": "22px", "fontWeight": "600" } ], "micro": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" } ], "body-default": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "headline-lg-mobile": [ "26px", { "lineHeight": "34px", "fontWeight": "700" } ], "caption": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "subheading": [ "16px", { "lineHeight": "24px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface-muted font-body-default text-text-dominant min-h-screen"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-primary-900 z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="p-space-lg flex items-start gap-space-sm"><div class="w-10 h-10 rounded-lg bg-primary-700 flex items-center justify-center text-primary-fixed shadow-sm"><span class="material-symbols-outlined text-[24px]">mosque</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-surface-pure tracking-tight leading-tight">AIKA</span><span class="font-caption text-caption text-primary-fixed-dim leading-none mt-1">Al Barokah</span><span class="font-micro text-micro uppercase tracking-wider text-surface-muted/60 mt-1">Portal Pengurus Resmi</span></div></div><div class="mx-space-md mb-space-md p-space-sm rounded-lg bg-primary-700/50 flex flex-col gap-1"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span><span class="font-caption text-caption text-secondary-fixed font-medium">Monitor Multi-Peran</span></div><span class="font-caption text-caption text-surface-pure font-body-strong truncate">Ust. Zaid — Sekretaris Pondok</span></div><nav class="flex flex-col gap-1 px-space-sm" data-active-classes="bg-primary-container text-on-primary font-body-strong"><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-primary-100 hover:bg-primary-container hover:text-on-primary transition-colors" data-path="overview" href="#"><span class="font-body-default text-body-default">Overview</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-primary-100 hover:bg-primary-container hover:text-on-primary transition-colors" data-path="dokumen-dan-sop" href="#"><span class="font-body-default text-body-default">Dokumen &amp; SOP</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-primary-100 hover:bg-primary-container hover:text-on-primary transition-colors" data-path="jadwal-dan-piket" href="#"><span class="font-body-default text-body-default">Jadwal &amp; Piket</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-primary-100 hover:bg-primary-container hover:text-on-primary transition-colors" data-path="syahriah-dan-tagihan" href="#"><span class="font-body-default text-body-default">Syahriah &amp; Tagihan</span><span class="font-micro text-micro bg-secondary-fixed text-on-secondary-fixed-variant px-space-xs py-0.5 rounded-full font-semibold">Bendahara</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-primary-100 hover:bg-primary-container hover:text-on-primary transition-colors" data-path="eskalasi-pertanyaan" href="#"><span class="font-body-default text-body-default">Eskalasi Pertanyaan</span><span class="font-label-code text-label-code bg-warning-600 text-on-error px-space-xs py-0.5 rounded-full font-bold leading-none">4</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-primary-100 hover:bg-primary-container hover:text-on-primary transition-colors" data-path="hak-akses" href="#"><span class="font-body-default text-body-default">Hak Akses</span></a></nav></div><div class="p-space-md"><div class="p-space-sm rounded-lg bg-primary-700/40 flex items-center justify-between"><div class="flex flex-col"><span class="font-micro text-micro uppercase tracking-wider text-surface-muted/60">Versi Sistem</span><span class="font-label-code text-label-code text-primary-fixed">v2.4-ilmiah</span></div><span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">verified</span></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface-pure/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-subheading text-subheading"><span class="text-text-muted font-body-default text-body-default">AIKA Portal</span><span class="material-symbols-outlined text-text-muted text-[16px]">chevron_right</span><span class="text-text-muted font-body-default text-body-default">Sekretariat</span><span class="material-symbols-outlined text-text-muted text-[16px]">chevron_right</span><span class="text-primary-700 font-body-strong text-body-strong">Dokumen &amp; Basis Pengetahuan</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-success-50 text-success-600 font-caption text-caption"><span class="w-1.5 h-1.5 rounded-full bg-success-600"></span><span>T.A. 2026/2027 • Semester Ganjil</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-accent-gold-100 text-accent-gold-700 font-label-code text-label-code"><span class="font-bold">[MODE SIMULASI PROTOTIPE]</span><span class="hidden lg:inline text-on-surface-variant font-caption text-caption">Internal Uji Sandi</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-muted rounded-lg p-1"><span class="material-symbols-outlined text-text-muted text-[18px] ml-1">switch_account</span><button class="px-space-sm py-1 rounded text-text-muted hover:text-on-surface font-caption text-caption transition-colors" type="button">Lurah</button><button class="px-space-sm py-1 rounded bg-surface-pure shadow-sm text-primary-700 font-caption text-caption font-semibold" type="button">Sekretaris</button><button class="px-space-sm py-1 rounded text-text-muted hover:text-on-surface font-caption text-caption transition-colors" type="button">Bendahara</button></div><div class="h-6 w-px bg-surface-border"></div><div class="flex items-center gap-space-sm"><div class="flex flex-col text-right"><span class="font-body-strong text-body-strong leading-tight text-text-dominant">Ust. Zaid</span><div class="flex items-center justify-end gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success-600"></span><span class="font-micro text-micro text-text-muted uppercase tracking-wider">Sekretaris • ONLINE</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface-muted w-full px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Simulation Banner Notice -->
+<div class="mb-space-lg rounded-xl bg-accent-gold-100 p-space-md shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-accent-gold-700 text-[22px] mt-0.5" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code bg-surface-pure/80 text-accent-gold-700 px-space-xs py-0.5 rounded font-bold uppercase tracking-wider">[MODE SIMULASI PROTOTIPE]</span>
+<span class="font-body-strong text-body-strong text-text-dominant">Sistem Manajemen Korpus Rujukan AIKA Al Barokah</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">
+            Dokumen PDF yang disahkan otomatis diindeks sebagai sumber jawaban santri berprinsip <span class="font-semibold text-text-dominant">zero-hallucination</span>. Setiap klaim asisten terikat langsung dengan bab dan pasal rujukan resmi.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-auto">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-pure text-accent-gold-700 font-label-code text-label-code">
+<span class="w-2 h-2 rounded-full bg-accent-gold-500 animate-pulse"></span>
+          Audit Enforced: 100% Sahih
+        </span>
+</div>
+</div>
+</div>
+<!-- Header Title & Primary Action Strip -->
+<div class="mb-space-xl flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="flex flex-col max-w-3xl">
+<div class="flex items-center gap-space-xs mb-1 text-primary-700">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="font-micro text-micro uppercase tracking-wider font-bold">Kewenangan Khusus: Sekretariat Pondok &amp; Lurah</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-dominant tracking-tight">Manajemen Dokumen &amp; Korpus Rujukan AIKA</h1>
+<p class="font-body-default text-body-default text-text-muted mt-1">
+        Kelola berkas acuan resmi, siklus versi SOP, tanggal efektif, dan pembagian otoritas pengesahan santri putra-putri Al Barokah secara terpusat dan beradab.
+      </p>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="group flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-pure text-text-dominant shadow-sm hover:bg-primary-50 transition-all focus:outline-none focus:ring-2 focus:ring-primary-700" id="btn-sync-corpus">
+<span class="material-symbols-outlined text-primary-700 text-[20px] group-hover:rotate-180 transition-transform duration-500">sync</span>
+<span class="font-body-strong text-body-strong">Sinkronisasi Korpus AI</span>
+<span class="ml-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-success-50 text-success-600 font-label-code text-label-code">
+<span class="w-1.5 h-1.5 rounded-full bg-success-600"></span>
+          14 Aktif
+        </span>
+</button>
+<button class="flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary-700 text-on-primary shadow-md hover:bg-primary-600 active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-2" id="btn-open-upload-modal">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span class="font-body-strong text-body-strong">+ Unggah Dokumen / SOP Baru</span>
+</button>
+</div>
+</div>
+<!-- Quick Metrics Row (4 Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Total Dokumen Aktif -->
+<div class="rounded-xl bg-surface-pure p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-primary-50 -z-0 pointer-events-none"></div>
+<div class="relative z-10 flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-success-50 text-success-600 font-micro text-micro">
+<span class="w-1.5 h-1.5 rounded-full bg-success-600"></span> 100% Sahih
+        </span>
+</div>
+<div class="relative z-10 mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-text-dominant leading-none">14</span>
+<span class="font-caption text-caption text-text-muted">Dokumen Resmi</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant mt-1">Total Dokumen Aktif</div>
+<p class="font-caption text-caption text-text-muted mt-0.5">Rujukan primer bot • 0 kontradiksi</p>
+</div>
+</div>
+<!-- Card 2: Menunggu Pengesahan Lurah -->
+<div class="rounded-xl bg-surface-pure p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-warning-50 -z-0 pointer-events-none"></div>
+<div class="relative z-10 flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-warning-50 text-warning-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pending_actions</span>
+</div>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-warning-50 text-warning-600 font-label-code text-label-code">
+          Antrean #2
+        </span>
+</div>
+<div class="relative z-10 mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-warning-600 leading-none">2</span>
+<span class="font-caption text-caption text-text-muted">Draft SOP</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant mt-1">Menunggu Pengesahan Lurah</div>
+<p class="font-caption text-caption text-text-muted mt-0.5">SOP Sarpras &amp; Revisi Taklim Ba'da Isya</p>
+</div>
+</div>
+<!-- Card 3: Dokumen Diarsipkan / Usang -->
+<div class="rounded-xl bg-surface-pure p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-surface-muted -z-0 pointer-events-none"></div>
+<div class="relative z-10 flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-muted text-text-muted flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">archive</span>
+</div>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-surface-muted text-text-muted font-label-code text-label-code">
+          Terkunci
+        </span>
+</div>
+<div class="relative z-10 mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-text-dominant leading-none">6</span>
+<span class="font-caption text-caption text-text-muted">Versi Lama</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant mt-1">Dokumen Diarsipkan</div>
+<p class="font-caption text-caption text-text-muted mt-0.5">v1.0 &amp; v1.4 dinonaktifkan dari indeks bot</p>
+</div>
+</div>
+<!-- Card 4: Kepatuhan Standar Amanah -->
+<div class="rounded-xl bg-surface-pure p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-primary-100 -z-0 pointer-events-none"></div>
+<div class="relative z-10 flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-primary-100 text-primary-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">balance</span>
+</div>
+<div class="w-14 h-6">
+<svg class="w-full h-full" fill="none" viewbox="0 0 56 24">
+<path class="text-primary-600" d="M2 18L14 12L26 15L38 6L54 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<div class="relative z-10 mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary-700 leading-none">100%</span>
+<span class="font-caption text-caption text-success-600 font-semibold">Grounded</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant mt-1">Kepatuhan Standar Amanah</div>
+<p class="font-caption text-caption text-text-muted mt-0.5">Terkunci bab &amp; pasal resmi pesantren</p>
+</div>
+</div>
+</div>
+<!-- Search & Filter Bar Component -->
+<div class="rounded-xl bg-surface-pure p-space-md shadow-sm mb-space-md">
+<div class="flex flex-col gap-space-md">
+<!-- Search Input + Dropdown Selectors -->
+<div class="flex flex-col md:flex-row items-center gap-space-sm">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
+<input class="w-full pl-10 pr-space-md py-2.5 rounded-lg bg-surface-muted text-text-dominant placeholder:text-text-muted/60 font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700 transition-all" id="doc-search-input" placeholder="Cari judul dokumen, kode SOP, pasal, atau kata kunci..." type="text"/>
+</div>
+<div class="flex items-center gap-space-sm w-full md:w-auto shrink-0">
+<!-- Status Dropdown Filter -->
+<div class="relative flex-1 md:flex-none">
+<select class="w-full md:w-48 appearance-none pl-3 pr-8 py-2.5 rounded-lg bg-surface-muted text-text-dominant font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700 cursor-pointer" id="status-filter">
+<option value="all">Semua Status</option>
+<option value="aktif">Aktif Terverifikasi (14)</option>
+<option value="peninjauan">Dalam Pengesahan (2)</option>
+<option value="arsip">Diarsipkan (6)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted text-[18px]">expand_more</span>
+</div>
+<!-- Subperan / Pengunggah Filter -->
+<div class="relative flex-1 md:flex-none">
+<select class="w-full md:w-52 appearance-none pl-3 pr-8 py-2.5 rounded-lg bg-surface-muted text-text-dominant font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700 cursor-pointer" id="role-filter">
+<option value="all">Semua Pengunggah</option>
+<option value="sekretariat">Sekretariat (Ust. Zaid)</option>
+<option value="lurah">Lurah (Ust. Mansur)</option>
+<option value="pengasuh">Pengasuh Pesantren</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted text-[18px]">filter_list</span>
+</div>
+</div>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 no-scrollbar">
+<button class="filter-category-pill px-space-md py-1.5 rounded-full bg-primary-700 text-on-primary font-caption text-caption font-semibold shrink-0 transition-all" data-category="all">
+          Semua Kategori (14)
+        </button>
+<button class="filter-category-pill px-space-md py-1.5 rounded-full bg-surface-muted text-text-muted hover:text-text-dominant font-caption text-caption shrink-0 transition-all" data-category="sop">
+          SOP &amp; Tata Tertib (6)
+        </button>
+<button class="filter-category-pill px-space-md py-1.5 rounded-full bg-surface-muted text-text-muted hover:text-text-dominant font-caption text-caption shrink-0 transition-all" data-category="kode-etik">
+          Kode Etik Santri (3)
+        </button>
+<button class="filter-category-pill px-space-md py-1.5 rounded-full bg-surface-muted text-text-muted hover:text-text-dominant font-caption text-caption shrink-0 transition-all" data-category="jadwal">
+          Jadwal &amp; Agenda (3)
+        </button>
+<button class="filter-category-pill px-space-md py-1.5 rounded-full bg-surface-muted text-text-muted hover:text-text-dominant font-caption text-caption shrink-0 transition-all" data-category="sk">
+          Surat Keputusan Pengasuh (2)
+        </button>
+</div>
+</div>
+</div>
+<!-- Main Knowledge Document Table -->
+<div class="rounded-xl bg-surface-pure shadow-sm overflow-hidden mb-space-xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-muted text-text-muted font-micro text-micro uppercase tracking-wider">
+<th class="py-3.5 pl-space-md pr-2 w-10">
+<input class="rounded text-primary-700 focus:ring-primary-700 cursor-pointer" id="check-all-docs" type="checkbox"/>
+</th>
+<th class="py-3.5 px-space-md font-semibold">Dokumen &amp; Versi</th>
+<th class="py-3.5 px-space-md font-semibold">Kategori &amp; Lingkup</th>
+<th class="py-3.5 px-space-md font-semibold">Tanggal Efektif</th>
+<th class="py-3.5 px-space-md font-semibold">Pengunggah &amp; Verifikator</th>
+<th class="py-3.5 px-space-md font-semibold">Status Korpus Chatbot</th>
+<th class="py-3.5 pr-space-md pl-2 text-right font-semibold">Aksi Kelola</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border text-body-default font-body-default">
+<!-- Row 1: SOP Perizinan v2.1 -->
+<tr class="hover:bg-primary-50/40 transition-colors group">
+<td class="py-4 pl-space-md pr-2">
+<input class="doc-item-check rounded text-primary-700 focus:ring-primary-700 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded bg-error-container/60 text-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-strong text-body-strong text-text-dominant group-hover:text-primary-700 transition-colors">SOP Perizinan &amp; Ketertiban Santri 2026</span>
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-primary-100 text-primary-700 font-semibold">v2.1</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-50 text-success-600 font-micro text-micro font-medium">Aktif</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-0.5">24 Halaman PDF • Ref: SOP-TRT-2026-09</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-text-dominant">SOP &amp; Perizinan</span>
+<span class="font-caption text-caption text-text-muted">Santri Putra &amp; Putri</span>
+</div>
+</td>
+<td class="py-4 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-code text-label-code text-text-dominant font-medium">01 Nov 2026</span>
+<span class="font-caption text-caption text-success-600">s.d. Sekarang</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-dominant font-medium">Ust. Zaid (Sekretaris)</span>
+<span class="font-caption text-caption text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-success-600">verified</span> Disahkan Ust. Mansur (Lurah)
+                </span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-success-50 text-success-600 font-caption text-caption font-semibold">
+<span class="w-2 h-2 rounded-full bg-success-600"></span>
+                Terindeks AIKA (18 Sitasi Aktif)
+              </span>
+</td>
+<td class="py-4 pr-space-md pl-2 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Lihat Kutipan AI">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Ganti Versi / Perbarui">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Unduh Berkas PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Kode Etik Asrama Putra v1.4 -->
+<tr class="hover:bg-primary-50/40 transition-colors group">
+<td class="py-4 pl-space-md pr-2">
+<input class="doc-item-check rounded text-primary-700 focus:ring-primary-700 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded bg-error-container/60 text-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-strong text-body-strong text-text-dominant group-hover:text-primary-700 transition-colors">Kode Etik &amp; Disiplin Asrama Putra</span>
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-primary-100 text-primary-700 font-semibold">v1.4</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-50 text-success-600 font-micro text-micro font-medium">Aktif</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-0.5">16 Halaman PDF • Ref: KDK-ASR-2026-02</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-text-dominant">Kode Etik Santri</span>
+<span class="font-caption text-caption text-text-muted">Komplek Asrama Putra</span>
+</div>
+</td>
+<td class="py-4 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-code text-label-code text-text-dominant font-medium">15 Jul 2026</span>
+<span class="font-caption text-caption text-success-600">s.d. Sekarang</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-dominant font-medium">Ust. Zaid (Sekretaris)</span>
+<span class="font-caption text-caption text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-success-600">verified</span> Disahkan Ust. Mansur (Lurah)
+                </span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-success-50 text-success-600 font-caption text-caption font-semibold">
+<span class="w-2 h-2 rounded-full bg-success-600"></span>
+                Terindeks AIKA (12 Sitasi)
+              </span>
+</td>
+<td class="py-4 pr-space-md pl-2 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Lihat Kutipan AI">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Ganti Versi / Perbarui">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Unduh Berkas PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: SOP Peminjaman Sarpras v1.0 (Draft Tinjauan Lurah) -->
+<tr class="bg-warning-50/20 hover:bg-warning-50/40 transition-colors group">
+<td class="py-4 pl-space-md pr-2">
+<input class="doc-item-check rounded text-primary-700 focus:ring-primary-700 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded bg-warning-50 text-warning-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-strong text-body-strong text-text-dominant group-hover:text-warning-600 transition-colors">SOP Peminjaman Sarpras &amp; Fasilitas Aula</span>
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-warning-50 text-warning-600 font-semibold">v1.0</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-warning-50 text-warning-600 font-micro text-micro font-medium">Draft Tinjauan</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-0.5">8 Halaman PDF • Diajukan: 28 Nov 2026</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-text-dominant">Sarana Prasarana</span>
+<span class="font-caption text-caption text-text-muted">Aula &amp; Laboratorium</span>
+</div>
+</td>
+<td class="py-4 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-code text-label-code text-text-dominant font-medium">Dalam Tinjauan</span>
+<span class="font-caption text-caption text-warning-600">Efektif per Jan 2027</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-dominant font-medium">Ust. Zaid (Sekretaris)</span>
+<span class="font-caption text-caption text-warning-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span> Menunggu Disposisi Lurah
+                </span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-muted text-text-muted font-caption text-caption">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                Belum Diindeks (Anti-Halusinasi)
+              </span>
+</td>
+<td class="py-4 pr-space-md pl-2 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-space-sm py-1 rounded bg-warning-50 text-warning-600 font-caption text-caption font-semibold hover:bg-warning-600 hover:text-on-primary transition-all">
+                  Tindak Lanjuti
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Jadwal Taklim & Pengajian Nov 2026 -->
+<tr class="hover:bg-primary-50/40 transition-colors group">
+<td class="py-4 pl-space-md pr-2">
+<input class="doc-item-check rounded text-primary-700 focus:ring-primary-700 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded bg-error-container/60 text-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-strong text-body-strong text-text-dominant group-hover:text-primary-700 transition-colors">Jadwal Taklim &amp; Pengajian Kitab Kuning Nov 2026</span>
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-primary-100 text-primary-700 font-semibold">v2.0</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-50 text-success-600 font-micro text-micro font-medium">Aktif</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-0.5">6 Halaman PDF • Ref: JDW-TKL-2026-11</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-text-dominant">Jadwal &amp; Agenda</span>
+<span class="font-caption text-caption text-text-muted">Masjid Utama &amp; Surau</span>
+</div>
+</td>
+<td class="py-4 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-code text-label-code text-text-dominant font-medium">01 Nov - 30 Nov 2026</span>
+<span class="font-caption text-caption text-text-muted">Bulanan</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-dominant font-medium">Sekretariat Pondok</span>
+<span class="font-caption text-caption text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-success-600">verified</span> Disahkan Pengasuh
+                </span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-success-50 text-success-600 font-caption text-caption font-semibold">
+<span class="w-2 h-2 rounded-full bg-success-600"></span>
+                Terindeks AIKA (9 Sitasi)
+              </span>
+</td>
+<td class="py-4 pr-space-md pl-2 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Lihat Kutipan AI">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Ganti Versi / Perbarui">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Unduh Berkas PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: SOP Santri Sakit & Rujukan -->
+<tr class="hover:bg-primary-50/40 transition-colors group">
+<td class="py-4 pl-space-md pr-2">
+<input class="doc-item-check rounded text-primary-700 focus:ring-primary-700 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded bg-error-container/60 text-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-strong text-body-strong text-text-dominant group-hover:text-primary-700 transition-colors">SOP Penanganan Santri Sakit &amp; Rujukan Faskes</span>
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-primary-100 text-primary-700 font-semibold">v2.0</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-50 text-success-600 font-micro text-micro font-medium">Aktif</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-0.5">12 Halaman PDF • Ref: SOP-KSH-2026-05</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-text-dominant">Kesehatan &amp; Keselamatan</span>
+<span class="font-caption text-caption text-text-muted">Poskestren &amp; Faskes Luar</span>
+</div>
+</td>
+<td class="py-4 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-code text-label-code text-text-dominant font-medium">01 Okt 2026</span>
+<span class="font-caption text-caption text-success-600">s.d. Sekarang</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-dominant font-medium">Ust. Zaid (Sekretaris)</span>
+<span class="font-caption text-caption text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-success-600">verified</span> Disahkan Ust. Mansur (Lurah)
+                </span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-success-50 text-success-600 font-caption text-caption font-semibold">
+<span class="w-2 h-2 rounded-full bg-success-600"></span>
+                Terindeks AIKA (5 Sitasi)
+              </span>
+</td>
+<td class="py-4 pr-space-md pl-2 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Lihat Kutipan AI">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Ganti Versi / Perbarui">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-primary-700 hover:bg-surface-muted transition-colors" title="Unduh Berkas PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: SOP Perizinan 2025 (Arsip Usang v1.2) -->
+<tr class="opacity-70 bg-surface-muted/50 hover:opacity-100 transition-opacity group">
+<td class="py-4 pl-space-md pr-2">
+<input class="doc-item-check rounded text-primary-700 focus:ring-primary-700 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded bg-surface-border text-text-muted flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">folder_zip</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-strong text-body-strong text-text-muted line-through group-hover:text-text-dominant transition-colors">SOP Perizinan &amp; Ketertiban Santri 2025 (Arsip Lama)</span>
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-surface-muted text-text-muted font-semibold">v1.2</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-surface-muted text-text-muted font-micro text-micro font-medium">Diarsipkan</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-0.5">20 Halaman PDF • Digantikan otomatis oleh v2.1</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-text-muted">SOP &amp; Perizinan</span>
+<span class="font-caption text-caption text-text-muted">Santri Putra &amp; Putri</span>
+</div>
+</td>
+<td class="py-4 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-code text-label-code text-text-muted">Kadaluwarsa: 31 Okt 2026</span>
+<span class="font-caption text-caption text-text-muted">Tidak Berlaku</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-muted">Sekretariat Lama</span>
+<span class="font-caption text-caption text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span> Masa Berlaku Selesai
+                </span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-muted text-text-muted font-caption text-caption">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                Nonaktif (Tidak Dikutip Bot)
+              </span>
+</td>
+<td class="py-4 pr-space-md pl-2 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-space-sm py-1 rounded bg-surface-muted text-text-muted font-caption text-caption hover:bg-surface-pure hover:text-text-dominant transition-all">
+                  Riwayat Versi
+                </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Metadata -->
+<div class="p-space-md bg-surface-pure flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs font-caption text-caption text-text-muted">
+<span>Menampilkan <strong class="text-text-dominant font-semibold">6</strong> dari <strong class="text-text-dominant font-semibold">14</strong> berkas terdaftar</span>
+<span>•</span>
+<span class="flex items-center gap-1 text-success-600">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 100% Hash Integritas Valid
+        </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-muted text-text-muted hover:text-text-dominant font-caption text-caption transition-colors disabled:opacity-50" disabled="">Sebelumnya</button>
+<button class="px-2.5 py-1 rounded bg-primary-700 text-on-primary font-caption text-caption font-semibold">1</button>
+<button class="px-2.5 py-1 rounded bg-surface-muted text-text-dominant hover:bg-surface-pure font-caption text-caption">2</button>
+<button class="px-space-sm py-1 rounded bg-surface-muted text-text-dominant hover:bg-surface-pure font-caption text-caption transition-colors">Selanjutnya</button>
+</div>
+</div>
+</div>
+<!-- Sekretariat Workflow & Audit Logs (Split Columns) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Column: SOP Lifecycle Management Rule (7 Cols) -->
+<div class="lg:col-span-7 rounded-xl bg-surface-pure p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-dominant">Alur Manajemen Siklus Versi Dokumen (SOP Lifecycle)</h2>
+</div>
+<span class="font-label-code text-label-code bg-primary-50 text-primary-700 px-space-xs py-0.5 rounded font-semibold">Aturan Baku v2.4</span>
+</div>
+<div class="rounded-lg bg-primary-50/70 p-space-md mb-space-lg">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary-700 text-[20px] mt-0.5">verified</span>
+<p class="font-caption text-caption text-text-dominant leading-relaxed">
+<strong class="font-semibold">Prinsip Zero-Hallucination Al Barokah:</strong> Saat versi baru (contoh <code class="font-label-code text-label-code bg-surface-pure px-1 py-0.5 rounded text-primary-700">v2.1</code>) disahkan oleh Lurah Pondok, versi lama (<code class="font-label-code text-label-code bg-surface-pure px-1 py-0.5 rounded text-text-muted">v2.0</code>) otomatis dialihkan ke status <em>Arsip Terkunci</em>. Sistem memastikan santri tidak pernah menerima rujukan ganda yang saling bertentangan.
+            </p>
+</div>
+</div>
+<!-- 4 Step Interactive-like Process Flow -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-sm">
+<div class="rounded-lg bg-surface-muted p-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-code text-label-code text-primary-700 font-bold">TAHAP 01</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">upload</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant text-xs">Unggah Draf PDF</div>
+<p class="font-caption text-caption text-text-muted mt-1 leading-snug">Sekretaris mengunggah PDF, nomor versi baru &amp; changelog resmi.</p>
+</div>
+<span class="mt-space-sm font-micro text-micro text-primary-700 uppercase tracking-wider font-semibold">Otoritas Sekretaris</span>
+</div>
+<div class="rounded-lg bg-surface-muted p-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-code text-label-code text-primary-700 font-bold">TAHAP 02</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">rule</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant text-xs">Validasi Metadata</div>
+<p class="font-caption text-caption text-text-muted mt-1 leading-snug">Sistem membedah Bab, Pasal, lampiran &amp; tanggal berlakunya aturan.</p>
+</div>
+<span class="mt-space-sm font-micro text-micro text-text-muted uppercase tracking-wider font-semibold">Automated Parser</span>
+</div>
+<div class="rounded-lg bg-surface-muted p-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-code text-label-code text-warning-600 font-bold">TAHAP 03</span>
+<span class="material-symbols-outlined text-[16px] text-warning-600">how_to_reg</span>
+</div>
+<div class="font-body-strong text-body-strong text-text-dominant text-xs">Disposisi Lurah</div>
+<p class="font-caption text-caption text-text-muted mt-1 leading-snug">Lurah Pondok memverifikasi keabsahan syariat &amp; tata tertib santri.</p>
+</div>
+<span class="mt-space-sm font-micro text-micro text-warning-600 uppercase tracking-wider font-semibold">Verifikasi Lurah</span>
+</div>
+<div class="rounded-lg bg-primary-100 p-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-code text-label-code text-primary-900 font-bold">TAHAP 04</span>
+<span class="material-symbols-outlined text-[16px] text-primary-700">bolt</span>
+</div>
+<div class="font-body-strong text-body-strong text-primary-900 text-xs">Indeksasi AIKA</div>
+<p class="font-caption text-caption text-primary-700 mt-1 leading-snug">Korpus diaktifkan instan. Versi lampau diarsipkan seketika.</p>
+</div>
+<span class="mt-space-sm font-micro text-micro text-success-600 uppercase tracking-wider font-semibold">Live di Chatbot</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<span class="font-caption text-caption text-text-muted">
+          Penyimpanan terenkripsi lokal: <code class="font-label-code text-label-code text-text-dominant font-medium">/storage/corpus/albarokah/2026/</code>
+</span>
+<button class="inline-flex items-center gap-1 font-caption text-caption text-primary-700 hover:text-primary-900 font-semibold">
+<span>Pelajari Skema Integritas RAG</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Audit Log Perubahan Dokumen Terbaru (5 Cols) -->
+<div class="lg:col-span-5 rounded-xl bg-surface-pure p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-muted text-text-muted flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-dominant">Audit Log Perubahan</h2>
+</div>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-success-50 text-success-600 font-micro text-micro font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success-600"></span> Live
+          </span>
+</div>
+<!-- Timeline Log Entries -->
+<div class="relative pl-6 space-y-space-md before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-border">
+<!-- Log 1 -->
+<div class="relative group">
+<div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-warning-500 shadow-sm"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-text-muted">28 Nov 14:20 WIB</span>
+<span class="font-micro text-micro bg-warning-50 text-warning-600 px-1 rounded font-semibold">Pengajuan Baru</span>
+</div>
+<span class="font-body-strong text-body-strong text-text-dominant mt-0.5">Draft 'SOP Peminjaman Sarpras v1.0' diajukan</span>
+<p class="font-caption text-caption text-text-muted mt-0.5">
+                Ust. Zaid mengirimkan berkas pengesahan kepada Ust. Mansur via Disposisi Internal.
+              </p>
+</div>
+</div>
+<!-- Log 2 -->
+<div class="relative group">
+<div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-success-600 shadow-sm"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-text-muted">01 Nov 09:15 WIB</span>
+<span class="font-micro text-micro bg-success-50 text-success-600 px-1 rounded font-semibold">Disahkan &amp; Aktif</span>
+</div>
+<span class="font-body-strong text-body-strong text-text-dominant mt-0.5">Ust. Mansur menyetujui aktivasi 'SOP Perizinan v2.1'</span>
+<p class="font-caption text-caption text-text-muted mt-0.5">
+                SOP v2.0 otomatis berstatus arsip. Korpus AI diperbarui dengan 18 simpul sitasi baru.
+              </p>
+</div>
+</div>
+<!-- Log 3 -->
+<div class="relative group">
+<div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-primary-700 shadow-sm"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-text-muted">25 Okt 16:00 WIB</span>
+<span class="font-micro text-micro bg-primary-100 text-primary-700 px-1 rounded font-semibold">Revisi Naskah</span>
+</div>
+<span class="font-body-strong text-body-strong text-text-dominant mt-0.5">Ust. Zaid mengunggah revisi 'Kode Etik v1.4'</span>
+<p class="font-caption text-caption text-text-muted mt-0.5">
+                Penyesuaian jam malam santri tahfiz ba'da sholat Isya berjamaah.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-caption text-caption text-text-muted">Total 124 riwayat tercatat</span>
+<button class="font-caption text-caption text-primary-700 hover:text-primary-900 font-semibold">
+          Unduh Audit Trail (CSV)
+        </button>
+</div>
+</div>
+</div>
+<!-- Upload Modal / Drawer Preview Component (Sekretariat Interactive Workspace) -->
+<div class="rounded-xl bg-surface-pure shadow-md overflow-hidden mb-space-lg" id="upload-modal-preview">
+<div class="bg-primary-900 text-surface-pure p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-700 flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-strong text-body-strong text-surface-pure">Modal Pratinjau: Unggah / Pembaruan Dokumen Rujukan</span>
+<span class="font-label-code text-label-code bg-primary-700 text-primary-fixed-dim px-space-xs py-0.5 rounded">Sekretaris Only</span>
+</div>
+<span class="font-caption text-caption text-primary-100/70">Formulir integrasi korpus rujukan resmi Pondok Pesantren Al Barokah</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-caption text-caption text-primary-fixed-dim hidden sm:inline">Pratinjau Interaktif</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]">visibility</span>
+</div>
+</div>
+<div class="p-space-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- PDF Drag & Drop Zone (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col">
+<label class="font-body-strong text-body-strong text-text-dominant mb-space-xs">Berkas PDF Dokumen Resmi</label>
+<div class="flex-1 rounded-xl bg-surface-muted hover:bg-primary-50/50 transition-colors p-space-lg flex flex-col items-center justify-center text-center cursor-pointer min-h-[220px]">
+<div class="w-12 h-12 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+</div>
+<span class="font-body-strong text-body-strong text-text-dominant">Tarik &amp; Lepaskan Berkas PDF ke Sini</span>
+<span class="font-caption text-caption text-text-muted mt-1">atau klik untuk telusuri dari komputer</span>
+<div class="mt-space-md inline-flex items-center gap-1.5 px-space-sm py-1 rounded-md bg-surface-pure shadow-sm font-label-code text-label-code text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-error">picture_as_pdf</span>
+              Format .PDF Maks. 25 MB
+            </div>
+</div>
+<p class="font-caption text-caption text-text-muted mt-2">
+            *PDF wajib memiliki teks terbaca (bukan hasil scan foto tanpa OCR) agar parser AIKA mengenali pasal dengan tepat.
+          </p>
+</div>
+<!-- Form Inputs (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col justify-between">
+<div class="space-y-space-md">
+<!-- Row: Title & Version -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="sm:col-span-2">
+<label class="block font-body-strong text-body-strong text-text-dominant mb-1">Judul Dokumen / Nama Aturan</label>
+<input class="w-full px-space-md py-2 rounded-lg bg-surface-muted text-text-dominant font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700" type="text" value="SOP Ketertiban Santri Ba'da Sholat Subuh 2026/2027"/>
+</div>
+<div>
+<label class="block font-body-strong text-body-strong text-text-dominant mb-1">Nomor Versi</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-label-code text-label-code text-text-muted font-bold">v</span>
+<input class="w-full pl-7 pr-space-sm py-2 rounded-lg bg-surface-muted text-text-dominant font-label-code text-label-code font-semibold focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700" type="text" value="2.2"/>
+</div>
+</div>
+</div>
+<!-- Row: Category & Effective Date -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-body-strong text-body-strong text-text-dominant mb-1">Kategori Dokumen</label>
+<select class="w-full px-space-md py-2 rounded-lg bg-surface-muted text-text-dominant font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700">
+<option selected="">SOP &amp; Tata Tertib Santri</option>
+<option>Kode Etik &amp; Disiplin</option>
+<option>Jadwal &amp; Agenda Taklim</option>
+<option>Surat Keputusan Pengasuh</option>
+</select>
+</div>
+<div>
+<label class="block font-body-strong text-body-strong text-text-dominant mb-1">Tanggal Mulai Berlaku</label>
+<input class="w-full px-space-md py-2 rounded-lg bg-surface-muted text-text-dominant font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700" type="date" value="2026-12-01"/>
+</div>
+</div>
+<!-- Changelog Notes -->
+<div>
+<label class="block font-body-strong text-body-strong text-text-dominant mb-1">Catatan Perubahan (Changelog &amp; Alasan Revisi)</label>
+<textarea class="w-full px-space-md py-2 rounded-lg bg-surface-muted text-text-dominant font-body-default text-body-default focus:bg-surface-pure focus:outline-none focus:ring-2 focus:ring-primary-700 resize-none" placeholder="Uraikan pasal mana saja yang diperbarui untuk memudahkan tabayyun dan verifikasi Lurah..." rows="2">Pembaruan jadwal halaqah mufrodat &amp; penambahan sanksi keterlambatan mukim di masjid putra.</textarea>
+</div>
+<!-- Checkbox: Automatic Deactivation of Previous Version -->
+<div class="rounded-lg bg-primary-50 p-space-sm flex items-start gap-space-sm">
+<input checked="" class="mt-0.5 rounded text-primary-700 focus:ring-primary-700 cursor-pointer" id="auto-archive-cb" type="checkbox"/>
+<label class="font-caption text-caption text-text-dominant cursor-pointer" for="auto-archive-cb">
+<span class="font-semibold text-primary-900">Nonaktifkan versi sebelumnya secara otomatis saat versi ini disahkan oleh Lurah.</span>
+<span class="block text-text-muted mt-0.5">Mencegah AIKA mengeluarkan kutipan ganda yang membingungkan santri di portal tanya-jawab.</span>
+</label>
+</div>
+</div>
+<!-- Bottom Action Buttons in Modal Preview -->
+<div class="mt-space-md pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-caption text-caption text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary-700">lock</span> Berkas disimpan dengan signature SHA-256
+            </span>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-space-md py-2 rounded-lg bg-surface-muted text-text-muted hover:text-text-dominant font-body-strong text-body-strong transition-colors">
+                Batal
+              </button>
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-space-lg py-2 rounded-lg bg-primary-700 text-on-primary font-body-strong text-body-strong hover:bg-primary-600 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[18px]">send_and_archive</span>
+                Ajukan ke Lurah Pondok
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initKnowledgeBaseInteractions() {
+    // 1. Check all checkboxes in table
+    const checkAll = document.getElementById('check-all-docs');
+    const docChecks = document.querySelectorAll('.doc-item-check');
+    if (checkAll) {
+      checkAll.addEventListener('change', (e) => {
+        docChecks.forEach(cb => cb.checked = e.target.checked);
+      });
+    }
+
+    // 2. Category Pill Filter Simulation
+    const categoryPills = document.querySelectorAll('.filter-category-pill');
+    categoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        categoryPills.forEach(p => {
+          p.classList.remove('bg-primary-700', 'text-on-primary', 'font-semibold');
+          p.classList.add('bg-surface-muted', 'text-text-muted');
+        });
+        pill.classList.remove('bg-surface-muted', 'text-text-muted');
+        pill.classList.add('bg-primary-700', 'text-on-primary', 'font-semibold');
+      });
+    });
+
+    // 3. Corpus Sync Notification Toast Simulation
+    const syncBtn = document.getElementById('btn-sync-corpus');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', () => {
+        const originalContent = syncBtn.innerHTML;
+        syncBtn.innerHTML = `
+          <span class="material-symbols-outlined text-primary-700 text-[20px] animate-spin">refresh</span>
+          <span class="font-body-strong text-body-strong">Menyinkronkan Korpus...</span>
+        `;
+        syncBtn.disabled = true;
+
+        setTimeout(() => {
+          syncBtn.innerHTML = `
+            <span class="material-symbols-outlined text-success-600 text-[20px]">done_all</span>
+            <span class="font-body-strong text-body-strong text-success-600">Korpus Sinkron</span>
+          `;
+          setTimeout(() => {
+            syncBtn.innerHTML = originalContent;
+            syncBtn.disabled = false;
+          }, 2500);
+        }, 1200);
+      });
+    }
+
+    // 4. Modal Scroll-to trigger
+    const openModalBtn = document.getElementById('btn-open-upload-modal');
+    const modalPreview = document.getElementById('upload-modal-preview');
+    if (openModalBtn && modalPreview) {
+      openModalBtn.addEventListener('click', () => {
+        modalPreview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        modalPreview.classList.add('ring-2', 'ring-primary-700');
+        setTimeout(() => {
+          modalPreview.classList.remove('ring-2', 'ring-primary-700');
+        }, 2000);
+      });
+    }
+  })();
+</script></main></div></body></html>
