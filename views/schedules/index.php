@@ -4,10 +4,10 @@ $canManage = in_array($user['role'], ['lurah', 'sekretaris'], true);
 ?>
 <div class="flex flex-col w-full space-y-space-lg">
     <?php component('simulation_banner', [
-        'badge' => '[MODE SIMULASI PROTOTIPE]',
+        'badge' => 'JADWAL RESMI',
         'title' => 'Modul Pengelolaan Jadwal & Piket Rujukan AIKA Al Barokah',
-        'desc' => 'Chatbot santri merujuk 100% pada jadwal berstatus <strong>Aktif &amp; Tersinkron</strong>. Versi lampau diarsipkan untuk mencegah bentrok penugasan.',
-        'rightText' => 'Sync Hash: #JK-9942',
+        'desc' => 'Chatbot santri hanya merujuk jadwal berstatus <strong>Aktif &amp; Tersinkron</strong> yang terhubung ke dokumen resmi. Jadwal lampau diarsipkan otomatis.',
+        'rightText' => 'Basis Data Jadwal Aktif',
     ]); ?>
 
     <!-- Page Header -->

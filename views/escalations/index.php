@@ -4,10 +4,10 @@ $isBendahara = $user['role'] === 'bendahara';
 ?>
 <div class="flex flex-col w-full space-y-space-lg">
     <?php component('simulation_banner', [
-        'badge' => '[MODE SIMULASI PROTOTIPE]',
-        'title' => 'Meja Disposisi & Resolusi Eskalasi Santri (SCR-06)',
-        'desc' => 'Respon eskalasi dikirim langsung ke akun mobile santri (SCR-01) dan dapat disimpan sebagai draf pembaruan SOP resmi (SCR-03) untuk menutup celah informasi.',
-        'rightText' => 'Zero-Hallucination Safe',
+        'badge' => 'ESKALASI TIKET',
+        'title' => 'Meja Disposisi & Resolusi Eskalasi Santri',
+        'desc' => 'Respon eskalasi tersimpan langsung pada akun santri (tab Perizinan &amp; Tiket) dan dapat diajukan sebagai draf pembaruan dokumen SOP resmi.',
+        'rightText' => 'Tindak Lanjut Pengurus',
     ]); ?>
 
     <!-- Page Title -->

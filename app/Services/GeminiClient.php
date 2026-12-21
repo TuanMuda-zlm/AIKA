@@ -12,8 +12,8 @@ class GeminiClient
 
     public static function getModel(): string
     {
-        $model = trim((string) env('GEMINI_MODEL', 'gemini-2.5-flash'));
-        return $model !== '' ? $model : 'gemini-2.5-flash';
+        $model = trim((string) env('GEMINI_MODEL', 'gemini-3.5-flash-lite'));
+        return $model !== '' ? $model : 'gemini-3.5-flash-lite';
     }
 
     public static function isConfigured(): bool
@@ -47,21 +47,35 @@ class GeminiClient
             return self::fail('MISSING_CURL', 'Ekstensi PHP cURL tidak aktif di server.', 0, $model);
         }
 
+        $defaultMaxTokens = max(512, (int) env('GEMINI_MAX_OUTPUT_TOKENS', '2048'));
         $generationConfig = [
             'temperature' => $options['temperature'] ?? 0.2,
-            'maxOutputTokens' => $options['max_tokens'] ?? 700,
+            'maxOutputTokens' => $options['max_tokens'] ?? $defaultMaxTokens,
         ];
         if (!empty($options['json_mode'])) {
             $generationConfig['responseMimeType'] = 'application/json';
         }
 
+        $contents = [];
+        if (!empty($options['history']) && is_array($options['history'])) {
+            foreach ($options['history'] as $turn) {
+                $role = ($turn['role'] ?? 'user') === 'model' ? 'model' : 'user';
+                $turnText = trim((string) ($turn['text'] ?? ''));
+                if ($turnText !== '') {
+                    $contents[] = [
+                        'role' => $role,
+                        'parts' => [['text' => $turnText]],
+                    ];
+                }
+            }
+        }
+        $contents[] = [
+            'role' => 'user',
+            'parts' => [['text' => $prompt]],
+        ];
+
         $payload = [
-            'contents' => [
-                [
-                    'role' => 'user',
-                    'parts' => [['text' => $prompt]],
-                ],
-            ],
+            'contents' => $contents,
             'generationConfig' => $generationConfig,
         ];
 
@@ -99,14 +113,25 @@ class GeminiClient
         }
         $text = trim(implode("\n", $textChunks));
 
+        $finishReason = strtoupper((string) ($candidate['finishReason'] ?? ''));
+
         if ($text === '') {
-            $finishReason = (string) ($candidate['finishReason'] ?? 'UNKNOWN');
-            return self::fail('EMPTY_RESPONSE', 'Teks jawaban API kosong (finishReason: ' . $finishReason . ').', $res['http_status'], $model);
+            return self::fail('EMPTY_RESPONSE', 'Teks jawaban API kosong (finishReason: ' . ($finishReason ?: 'UNKNOWN') . ').', $res['http_status'], $model);
+        }
+
+        $truncated = ($finishReason === 'MAX_TOKENS');
+        if ($truncated) {
+            error_log(sprintf('[AIKA GeminiClient] model=%s WARNING finishReason=MAX_TOKENS text_len=%d', $model, mb_strlen($text)));
+        } elseif ($finishReason !== '' && $finishReason !== 'STOP') {
+            error_log(sprintf('[AIKA GeminiClient] model=%s finishReason=%s text_len=%d', $model, $finishReason, mb_strlen($text)));
+            return self::fail('INCOMPLETE_RESPONSE', 'Respons AI berhenti sebelum selesai (finishReason: ' . $finishReason . ').', $res['http_status'], $model);
         }
 
         return [
             'ok' => true,
             'text' => $text,
+            'finish_reason' => $finishReason !== '' ? $finishReason : 'STOP',
+            'truncated' => $truncated,
             'error_code' => '',
             'error' => '',
             'http_status' => $res['http_status'],
@@ -348,9 +373,12 @@ class GeminiClient
 
     private static function fail(string $code, string $msg, int $httpStatus, string $model): array
     {
+        error_log(sprintf('[AIKA GeminiClient] model=%s code=%s http=%d msg=%s', $model, $code, $httpStatus, self::sanitizeErrorMessage($msg, self::getApiKey())));
         return [
             'ok' => false,
             'text' => '',
+            'finish_reason' => '',
+            'truncated' => false,
             'error_code' => $code,
             'error' => $msg,
             'http_status' => $httpStatus,

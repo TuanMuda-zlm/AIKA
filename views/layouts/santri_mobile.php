@@ -25,7 +25,8 @@ $santriList = $santriList ?? [];
                 </div>
             </div>
             <div class="flex items-center gap-space-xs flex-shrink-0">
-                <button type="button" onclick="AIKA.openModal('modal-santri-switcher')" aria-label="Ganti Akun Simulasi Santri"
+                <?php if (Auth::isDemoSwitchEnabled()): ?>
+                <button type="button" onclick="AIKA.openModal('modal-santri-switcher')" aria-label="Ganti Akun Pengujian Santri"
                         class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-50 hover:bg-primary-100 text-primary-700 min-h-[40px] transition-colors">
                     <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary font-micro text-micro font-bold">
                         <?= e(initials((string) $user['name'])) ?>
@@ -36,6 +37,18 @@ $santriList = $santriList ?? [];
                     </div>
                     <span class="material-symbols-outlined text-[16px] text-primary-700">expand_more</span>
                 </button>
+                <?php else: ?>
+                <a href="<?= url('/santri?tab=profil') ?>" aria-label="Profil Santri"
+                   class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-50 hover:bg-primary-100 text-primary-700 min-h-[40px] transition-colors">
+                    <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary font-micro text-micro font-bold">
+                        <?= e(initials((string) $user['name'])) ?>
+                    </div>
+                    <div class="hidden sm:flex flex-col text-left pr-1">
+                        <span class="font-micro text-micro text-primary-900 leading-tight font-semibold"><?= e($user['name']) ?></span>
+                        <span class="font-micro text-micro text-text-muted leading-tight">Kamar <?= e($user['kamar'] ?? '-') ?></span>
+                    </div>
+                </a>
+                <?php endif; ?>
             </div>
         </div>
     </header>
@@ -71,7 +84,8 @@ $santriList = $santriList ?? [];
         </div>
     </nav>
 
-    <!-- Santri Account & Role Switcher Modal -->
+    <?php if (Auth::isDemoSwitchEnabled()): ?>
+    <!-- Santri Account & Role Switcher Modal (Dev Only) -->
     <div id="modal-santri-switcher" data-modal-backdrop class="hidden fixed inset-0 z-[70] bg-text-dominant/40 backdrop-blur-xs items-center justify-center p-space-md">
         <div class="bg-surface-pure rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-modal-pop">
             <div class="px-space-lg py-space-md bg-primary-900 text-surface-pure flex items-center justify-between">
@@ -117,6 +131,7 @@ $santriList = $santriList ?? [];
             </div>
         </div>
     </div>
+    <?php endif; ?>
 
     <?php component('toast'); ?>
 </body>

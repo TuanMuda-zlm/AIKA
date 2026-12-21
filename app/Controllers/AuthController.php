@@ -10,13 +10,17 @@ class AuthController
             redirect($user['role'] === 'santri' ? '/santri' : '/dashboard');
         }
 
-        $demoAccounts = db()->query(
-            'SELECT id, code_id, username, name, role, sub_role_label, kamar FROM users WHERE is_active = 1 ORDER BY FIELD(role, "lurah", "sekretaris", "bendahara", "santri"), id ASC'
-        )->fetchAll();
+        $demoAccounts = [];
+        if (Auth::isDemoSwitchEnabled()) {
+            $demoAccounts = db()->query(
+                'SELECT id, code_id, username, name, role, sub_role_label, kamar FROM users WHERE is_active = 1 ORDER BY FIELD(role, "lurah", "sekretaris", "bendahara", "santri"), id ASC'
+            )->fetchAll();
+        }
 
         view('auth/login', [
-            'pageTitle' => 'Gerbang Masuk & Simulasi Peran',
+            'pageTitle' => 'Masuk — Portal AIKA Al Barokah',
             'demoAccounts' => $demoAccounts,
+            'allowDemoSwitch' => Auth::isDemoSwitchEnabled(),
         ]);
     }
 
@@ -28,6 +32,11 @@ class AuthController
 
         if ($username === '' || $password === '') {
             Auth::flash('Gagal Masuk', 'Username/NIP/NIS dan kata sandi wajib diisi.', 'error');
+            redirect('/login');
+        }
+
+        if ($lockMsg = Auth::checkLoginRateLimit($username)) {
+            Auth::flash('Akses Ditangguhkan Sementara', $lockMsg, 'error');
             redirect('/login');
         }
 
@@ -44,6 +53,12 @@ class AuthController
     public function quickSwitchRole(): void
     {
         Auth::verifyCsrf();
+        if (!Auth::isDemoSwitchEnabled()) {
+            http_response_code(403);
+            Auth::audit(null, '403_BLOCKED', 'route', '/switch-role', 'critical', 'Percobaan akses /switch-role saat ALLOW_DEMO_SWITCH nonaktif.');
+            Auth::flash('Fitur Dinonaktifkan', 'Silakan masuk menggunakan kredensial akun resmi Anda.', 'error');
+            redirect('/login');
+        }
         $targetRole = trim((string) ($_POST['target_role'] ?? ''));
         $allowed = ['lurah', 'sekretaris', 'bendahara', 'santri'];
 
@@ -69,6 +84,12 @@ class AuthController
     public function quickSwitchUser(): void
     {
         Auth::verifyCsrf();
+        if (!Auth::isDemoSwitchEnabled()) {
+            http_response_code(403);
+            Auth::audit(null, '403_BLOCKED', 'route', '/switch-user', 'critical', 'Percobaan akses /switch-user saat ALLOW_DEMO_SWITCH nonaktif.');
+            Auth::flash('Fitur Dinonaktifkan', 'Silakan masuk menggunakan kredensial akun resmi Anda.', 'error');
+            redirect('/login');
+        }
         $userId = (int) ($_POST['user_id'] ?? 0);
         if ($userId <= 0 || !Auth::loginByUserId($userId, 'SIMULATION_USER_SWITCH')) {
             Auth::flash('Gagal Beralih Akun', 'Akun simulasi tidak ditemukan atau nonaktif.', 'error');

@@ -5,10 +5,10 @@ $isLurah = $user['role'] === 'lurah';
 ?>
 <div class="flex flex-col w-full space-y-space-lg">
     <?php component('simulation_banner', [
-        'badge' => '[MODE SIMULASI PROTOTIPE]',
+        'badge' => 'KORPUS AKTIF',
         'title' => 'Sistem Manajemen Korpus Rujukan AIKA Al Barokah',
-        'desc' => 'Dokumen berstatus <strong>Aktif</strong> otomatis diindeks sebagai sumber jawaban santri berprinsip <em>zero-hallucination</em>. Versi usang otomatis terkunci agar tidak terjadi rujukan ganda.',
-        'rightText' => 'Audit Enforced: 100% Sahih',
+        'desc' => 'Dokumen berstatus <strong>Aktif</strong> otomatis diindeks sebagai sumber jawaban resmi chatbot. Dokumen menunggu persetujuan dan arsip tidak digunakan sebagai sumber jawaban.',
+        'rightText' => 'Indeks Dokumen Terverifikasi',
     ]); ?>
 
     <!-- Header & Primary Actions -->

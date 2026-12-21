@@ -3,10 +3,10 @@ $user = $currentUser;
 ?>
 <div class="flex flex-col w-full gap-space-lg">
     <?php component('simulation_banner', [
-        'badge' => '[SANDBOX RBAC ACTIVE]',
+        'badge' => 'TATA KELOLA AKSES',
         'title' => 'Manajemen Hak Akses & Partisi Data Pesantren Al Barokah',
-        'desc' => 'Kredensial terisolasi secara amanah tanpa kebocoran data finansial santri (<em>Hifzhul Amanah</em>).',
-        'rightText' => 'Amanah RBAC v2.4',
+        'desc' => 'Kredensial terisolasi sesuai kewenangan peran (<em>Hifzhul Amanah</em>) tanpa kebocoran data finansial santri.',
+        'rightText' => 'RBAC Aktif',
     ]); ?>
 
     <!-- Page Header -->
@@ -18,7 +18,7 @@ $user = $currentUser;
             </div>
             <h1 class="font-headline-md text-headline-md text-primary-900 font-bold tracking-tight">Hak Akses &amp; Manajemen Peran Pengurus</h1>
             <p class="font-body-default text-body-default text-text-muted">
-                Konfigurasi kewenangan berjenjang (Lurah, Sekretariat, Bendahara, Santri) dan simulasi peralihan akun uji internal.
+                Konfigurasi kewenangan berjenjang untuk Lurah, Sekretariat, Bendahara, dan Santri beserta jejak audit keamanan.
             </p>
         </div>
         <button type="button" onclick="AIKA.openModal('modal-add-user')" class="inline-flex items-center gap-1.5 px-space-md py-2.5 rounded-lg bg-primary-700 hover:bg-primary-600 text-on-primary font-body-strong text-body-strong shadow-sm shrink-0">

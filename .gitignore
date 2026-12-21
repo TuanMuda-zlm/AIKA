@@ -2,3 +2,6 @@
 node_modules/
 storage/*.log
 .vscode/
+*.bak
+*.dump.sql
+database/backup*.sql

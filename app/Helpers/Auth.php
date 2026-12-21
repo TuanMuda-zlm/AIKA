@@ -6,9 +6,22 @@ class Auth
     public static function start(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
             session_name('AIKA_SESSID');
+            session_set_cookie_params([
+                'lifetime' => 0,
+                'path' => '/',
+                'httponly' => true,
+                'samesite' => 'Lax',
+                'secure' => $isHttps,
+            ]);
             session_start();
         }
+    }
+
+    public static function isDemoSwitchEnabled(): bool
+    {
+        return strtolower((string) env('ALLOW_DEMO_SWITCH', 'false')) === 'true';
     }
 
     public static function user(): ?array
@@ -65,6 +78,38 @@ class Auth
         return true;
     }
 
+    public static function checkLoginRateLimit(string $username): ?string
+    {
+        self::start();
+        $key = 'login_attempts_' . hash('sha256', strtolower(trim($username)) . '|' . ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'));
+        $entry = $_SESSION[$key] ?? ['count' => 0, 'lock_until' => 0];
+        if ((int) $entry['lock_until'] > time()) {
+            $remaining = (int) ceil(((int) $entry['lock_until'] - time()) / 60);
+            return "Terlalu banyak percobaan login gagal. Coba lagi dalam {$remaining} menit.";
+        }
+        return null;
+    }
+
+    public static function recordLoginFailure(string $username): void
+    {
+        self::start();
+        $key = 'login_attempts_' . hash('sha256', strtolower(trim($username)) . '|' . ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'));
+        $entry = $_SESSION[$key] ?? ['count' => 0, 'lock_until' => 0];
+        $entry['count'] = (int) $entry['count'] + 1;
+        if ($entry['count'] >= 5) {
+            $entry['lock_until'] = time() + 300; // 5 minutes lockout
+            $entry['count'] = 0;
+        }
+        $_SESSION[$key] = $entry;
+    }
+
+    public static function clearLoginFailures(string $username): void
+    {
+        self::start();
+        $key = 'login_attempts_' . hash('sha256', strtolower(trim($username)) . '|' . ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'));
+        unset($_SESSION[$key]);
+    }
+
     public static function attempt(string $username, string $password): ?array
     {
         $stmt = db()->prepare('SELECT * FROM users WHERE (username = ? OR code_id = ?) AND is_active = 1 LIMIT 1');
@@ -72,9 +117,19 @@ class Auth
         $user = $stmt->fetch();
 
         if (!$user || !password_verify($password, (string) $user['password_hash'])) {
+            self::recordLoginFailure($username);
+            self::audit(
+                null,
+                'LOGIN_FAILED',
+                'session',
+                mb_substr(trim($username), 0, 50),
+                'warning',
+                'Percobaan login gagal untuk akun: ' . mb_substr(trim($username), 0, 50)
+            );
             return null;
         }
 
+        self::clearLoginFailures($username);
         self::loginByUserId((int) $user['id'], 'LOGIN_CREDENTIALS');
         return $user;
     }
@@ -155,6 +210,13 @@ class Auth
         $token = $_POST['_csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
         if (!is_string($token) || empty($_SESSION['_csrf_token']) || !hash_equals($_SESSION['_csrf_token'], $token)) {
             http_response_code(419);
+            $isAjax = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')
+                || strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '')) === 'xmlhttprequest';
+            if ($isAjax) {
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['ok' => false, 'error' => 'Sesi formulir kedaluwarsa (CSRF token tidak valid). Silakan muat ulang halaman.']);
+                exit;
+            }
             die('Sesi formulir kedaluwarsa (CSRF token tidak valid). Silakan muat ulang halaman.');
         }
     }

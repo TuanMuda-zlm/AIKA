@@ -5,27 +5,26 @@ $tab = $activeTab ?? 'chat';
 
 <?php if ($tab === 'chat'): ?>
 <div class="flex flex-col w-full pb-28">
-    <!-- 1. Simulation Notice Banner -->
-    <aside aria-label="Status Sesi Simulasi" class="mx-space-md mb-space-md mt-space-sm p-space-sm rounded-xl bg-accent-gold-100 shadow-sm">
-        <div class="flex items-start justify-between gap-space-xs">
-            <div class="flex items-start gap-space-xs">
-                <div class="w-6 h-6 rounded-full bg-accent-gold-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <span class="material-symbols-outlined text-accent-gold-700 text-[16px]">info</span>
+    <!-- 1. Compact Session Info Bar -->
+    <aside aria-label="Informasi Sesi Santri" class="mx-space-md mb-space-md mt-space-sm px-space-md py-space-sm rounded-xl bg-surface-pure border border-surface-border shadow-sm">
+        <div class="flex items-center justify-between gap-space-xs">
+            <div class="flex items-center gap-space-xs min-w-0">
+                <div class="w-6 h-6 rounded-full bg-primary-50 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-primary-700 text-[15px]">person</span>
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="font-label-code text-micro px-1.5 py-0.5 rounded bg-surface-pure/80 text-accent-gold-700 uppercase tracking-wider font-semibold">[SIMULASI]</span>
                         <span class="font-body-strong text-caption text-text-dominant"><?= e($user['name']) ?></span>
-                        <span class="font-label-code text-caption text-text-muted">NIS <?= e($user['code_id']) ?></span>
+                        <span class="font-label-code text-caption text-text-muted">• NIS <?= e($user['code_id']) ?></span>
                     </div>
-                    <p class="font-caption text-caption text-text-muted mt-0.5 leading-snug">
-                        Kamar <?= e($user['kamar'] ?? '-') ?> • Referensi basis SOP &amp; Jadwal Resmi <?= count($activeDocs) ?> Dokumen Aktif.
+                    <p class="font-caption text-micro text-text-muted leading-snug truncate">
+                        Kamar <?= e($user['kamar'] ?? '-') ?> • <?= count($activeDocs) ?> Dokumen Resmi Aktif
                     </p>
                 </div>
             </div>
             <form method="POST" action="<?= url('/santri/reset-chat') ?>" class="shrink-0">
                 <?= Auth::csrfField() ?>
-                <button type="submit" title="Bersihkan Riwayat Obrolan" class="px-2 py-1 rounded-lg bg-surface-pure/80 hover:bg-surface-pure text-accent-gold-700 font-micro text-micro font-semibold flex items-center gap-1">
+                <button type="submit" title="Bersihkan Riwayat Obrolan" class="px-2.5 py-1 rounded-lg bg-surface-muted hover:bg-surface-border text-text-dominant font-micro text-micro font-semibold flex items-center gap-1 transition-colors">
                     <span class="material-symbols-outlined text-[13px]">refresh</span>
                     <span>Reset</span>
                 </button>
@@ -34,7 +33,7 @@ $tab = $activeTab ?? 'chat';
     </aside>
 
     <!-- 2. Conversation Thread -->
-    <section aria-label="Alur Percakapan AIKA" class="flex flex-col gap-space-lg px-space-md" role="log" aria-live="polite">
+    <section id="chat-thread" aria-label="Alur Percakapan AIKA" class="flex flex-col gap-space-lg px-space-md pb-44" role="log" aria-live="polite">
         <!-- Welcome Greeting Card -->
         <article class="flex flex-col gap-space-sm">
             <div class="flex items-center gap-2">
@@ -180,19 +179,7 @@ $tab = $activeTab ?? 'chat';
                             </div>
                         <?php endif; ?>
 
-                        <p class="font-body-default text-body-default text-text-dominant leading-relaxed"><?= nl2br(e($msg['message'])) ?></p>
-
-                        <?php if (!empty($msg['matched_document_id'])): ?>
-                            <?php component('citation_card', [
-                                'docId' => $msg['matched_document_id'],
-                                'docTitle' => $msg['doc_title'],
-                                'chapterRef' => $msg['chapter_ref'] ?: 'Rujukan Dokumen Aktif',
-                                'excerpt' => $msg['content_excerpt'] ?: 'Dokumen resmi Pondok Pesantren Al Barokah',
-                                'version' => $msg['doc_version'] ?? '1.0',
-                                'effectiveDate' => $msg['effective_date'] ?? null,
-                                'approverName' => $msg['approver_name'] ?? 'Pengurus Pondok',
-                            ]); ?>
-                        <?php endif; ?>
+                        <div class="font-body-default text-body-default text-text-dominant leading-relaxed space-y-1.5"><?= preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', nl2br(e($msg['message']))) ?></div>
 
                         <?php if ($msg['answer_status'] === 'not_found'): ?>
                             <div class="rounded-xl bg-surface-muted p-space-sm flex flex-col gap-2">
@@ -247,21 +234,6 @@ $tab = $activeTab ?? 'chat';
                             </form>
                         </div>
                     </div>
-                </div>
-            <?php endif; ?>
-        <?php endforeach; ?>
-
-        <!-- Student's Official Escalation Replies -->
-        <?php foreach ($myTickets as $tk): ?>
-            <?php if (!empty($tk['official_reply'])): ?>
-                <div class="rounded-2xl bg-success-50 border border-success-600/20 p-space-md shadow-sm flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-label-code text-micro font-bold text-success-600"><?= e($tk['ticket_code']) ?> • RESPON RESMI PENGURUS</span>
-                        <span class="font-label-code text-micro text-text-muted"><?= e(waktu_wib($tk['resolved_at'])) ?></span>
-                    </div>
-                    <p class="font-caption text-caption text-text-muted italic">"<?= e($tk['question_text']) ?>"</p>
-                    <p class="font-body-default text-body-default text-primary-900 font-medium"><?= nl2br(e($tk['official_reply'])) ?></p>
-                    <span class="font-micro text-micro text-success-600 font-semibold">Ditandatangani: <?= e($tk['resolver_name'] ?? 'Pengurus Pondok') ?></span>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>
@@ -341,14 +313,222 @@ $tab = $activeTab ?? 'chat';
 </div>
 
 <script>
-function fillAndAsk(text) {
-    const input = document.getElementById('santri-question-input');
+(function () {
     const form = document.getElementById('santri-chat-form');
-    if (input && form) {
-        input.value = text;
-        form.submit();
-    }
-}
+    const input = document.getElementById('santri-question-input');
+    const thread = document.getElementById('chat-thread');
+    const bottomMarker = document.getElementById('bottom-thread');
+    if (!form || !input || !thread || !bottomMarker) return;
+
+    const csrfField = () => form.querySelector('input[name="_csrf"]')?.value || '';
+    const escapeHtml = (str) => {
+        const d = document.createElement('div');
+        d.textContent = str ?? '';
+        return d.innerHTML;
+    };
+    const formatAikaHtml = (text) => {
+        return escapeHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\n/g, '<br>');
+    };
+    const scrollToBottom = (force = false) => {
+        const distFromBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+        if (force || distFromBottom < 260) {
+            bottomMarker.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+    };
+
+    const appendUserBubble = (text, timeWib) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-end gap-1';
+        wrap.innerHTML = `
+            <div class="max-w-[85%] bg-surface-pure border border-surface-border rounded-2xl rounded-br-sm px-space-md py-space-sm shadow-sm">
+                <p class="font-body-default text-body-default text-text-dominant">${escapeHtml(text).replace(/\n/g, '<br>')}</p>
+            </div>
+            <div class="flex items-center gap-1 pr-1">
+                <span class="font-label-code text-micro text-text-muted">${escapeHtml(timeWib)}</span>
+                <span class="material-symbols-outlined text-[13px] text-primary-700">done_all</span>
+            </div>
+        `;
+        thread.insertBefore(wrap, bottomMarker);
+    };
+
+    const appendThinkingBubble = () => {
+        const el = document.createElement('div');
+        el.id = 'aika-thinking-indicator';
+        el.className = 'flex flex-col items-start gap-space-xs';
+        el.innerHTML = `
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-on-primary text-[14px]">auto_awesome</span>
+                </div>
+                <span class="font-body-strong text-caption text-primary-900">AIKA Al Barokah</span>
+            </div>
+            <div class="bg-surface-pure rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-primary-600 animate-bounce" style="animation-delay:0ms;"></span>
+                <span class="w-2 h-2 rounded-full bg-primary-600 animate-bounce" style="animation-delay:150ms;"></span>
+                <span class="w-2 h-2 rounded-full bg-primary-600 animate-bounce" style="animation-delay:300ms;"></span>
+            </div>
+        `;
+        thread.insertBefore(el, bottomMarker);
+        return el;
+    };
+
+    const appendAikaBubble = (ai) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-start gap-space-xs';
+        let badgeHtml = '';
+        if (ai.answer_status === 'not_found') {
+            badgeHtml = `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-50 text-info-600 font-micro text-micro w-fit font-semibold"><span class="material-symbols-outlined text-[14px]">help</span><span>Belum Tersedia di Sumber Resmi</span></div>`;
+        } else if (ai.answer_status === 'financial_private') {
+            badgeHtml = `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-critical-50 text-critical-600 font-micro text-micro w-fit font-semibold"><span class="material-symbols-outlined text-[14px]">lock</span><span>Privasi Finansial Terproteksi</span></div>`;
+        }
+
+        let escalateHtml = '';
+        if (ai.answer_status === 'not_found') {
+            escalateHtml = `
+                <div class="rounded-xl bg-surface-muted p-space-sm flex flex-col gap-2">
+                    <div class="flex items-start gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-info-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="material-symbols-outlined text-info-600 text-[17px]">forward_to_inbox</span>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <h4 class="font-body-strong text-caption text-text-dominant">Memerlukan Jawaban Pengurus</h4>
+                            <p class="font-caption text-micro text-text-muted leading-tight mt-0.5">Teruskan pertanyaan ini ke meja Pengurus Pondok agar mendapat jawaban resmi.</p>
+                        </div>
+                    </div>
+                    <form method="POST" action="<?= url('/santri/escalate') ?>">
+                        <input type="hidden" name="_csrf" value="${escapeHtml(csrfField())}"/>
+                        <input type="hidden" name="conversation_id" value="${Number(ai.id)}"/>
+                        <input type="hidden" name="question_text" value="${escapeHtml(ai.message)}"/>
+                        <input type="hidden" name="category" value="${ai.topic === 'syahriah' ? 'finansial' : 'sarpras'}"/>
+                        <button type="submit" class="w-full min-h-[42px] px-3 py-2 rounded-lg bg-primary-700 hover:bg-primary-600 text-on-primary font-body-strong text-caption flex items-center justify-center gap-2 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[17px]">send</span>
+                            <span>Kirim Tiket Eskalasi ke Pengurus</span>
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+        wrap.innerHTML = `
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-on-primary text-[14px]">auto_awesome</span>
+                </div>
+                <span class="font-body-strong text-caption text-primary-900">AIKA Al Barokah</span>
+                <span class="font-label-code text-micro text-text-muted">${escapeHtml(ai.created_at_wib)}</span>
+            </div>
+            <div class="w-full bg-surface-pure rounded-2xl rounded-tl-sm p-space-md shadow-sm flex flex-col gap-space-sm">
+                ${badgeHtml}
+                <div class="font-body-default text-body-default text-text-dominant leading-relaxed space-y-1.5">${formatAikaHtml(ai.message)}</div>
+                ${escalateHtml}
+                <div class="flex items-center justify-between pt-1">
+                    <div class="flex items-center gap-1.5">
+                        <a href="<?= url('/santri?tab=izin') ?>" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-muted hover:bg-surface-border text-text-dominant font-caption text-micro transition-colors">
+                            <span class="material-symbols-outlined text-[13px]">forum</span>
+                            <span>Tiket Saya</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+        thread.insertBefore(wrap, bottomMarker);
+    };
+
+    let sending = false;
+    const sendQuestion = async (questionText) => {
+        if (sending || !questionText.trim()) return;
+        sending = true;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        const nowLabel = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+        appendUserBubble(questionText, nowLabel);
+        input.value = '';
+        const thinkingEl = appendThinkingBubble();
+        scrollToBottom(true);
+
+        try {
+            const fd = new FormData();
+            fd.append('_csrf', csrfField());
+            fd.append('question', questionText);
+
+            const resp = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: fd,
+            });
+            const rawText = await resp.text();
+            let data = null;
+            try {
+                data = JSON.parse(rawText);
+            } catch (_) {
+                data = null;
+            }
+            thinkingEl.remove();
+
+            if (!data) {
+                const msg = resp.redirected || resp.status === 403 || resp.status === 419
+                    ? 'Sesi Anda telah berakhir atau token keamanan kedaluwarsa. Silakan muat ulang halaman.'
+                    : `Server mengembalikan respons tidak valid (HTTP ${resp.status}). Silakan muat ulang halaman.`;
+                appendAikaBubble({
+                    id: 0,
+                    message: msg,
+                    topic: 'error',
+                    answer_status: 'error',
+                    created_at_wib: nowLabel,
+                });
+            } else if (!resp.ok || !data.ok) {
+                appendAikaBubble({
+                    id: 0,
+                    message: data.error || `Permintaan gagal (HTTP ${resp.status}). Silakan coba lagi.`,
+                    topic: 'error',
+                    answer_status: 'error',
+                    created_at_wib: nowLabel,
+                });
+            } else {
+                appendAikaBubble(data.ai_message);
+            }
+        } catch (err) {
+            thinkingEl.remove();
+            appendAikaBubble({
+                id: 0,
+                message: 'Maaf, koneksi terputus saat menghubungi server AIKA. Silakan periksa jaringan Anda dan coba lagi.',
+                topic: 'error',
+                answer_status: 'error',
+                created_at_wib: nowLabel,
+            });
+        } finally {
+            sending = false;
+            form.dataset.submitting = '0';
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-70', 'cursor-wait');
+                const icon = submitBtn.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    icon.textContent = 'arrow_upward';
+                    icon.classList.remove('animate-spin');
+                }
+            }
+            scrollToBottom(false);
+            input.focus();
+        }
+    };
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        sendQuestion(input.value);
+    }, true);
+
+    window.fillAndAsk = function (text) {
+        sendQuestion(text);
+    };
+})();
 </script>
 
 <?php elseif ($tab === 'sop'): ?>

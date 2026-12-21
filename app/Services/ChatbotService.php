@@ -9,6 +9,11 @@ class ChatbotService
         $qLower = mb_strtolower(trim($question));
         $tokens = self::tokenize($qLower);
 
+        // 0. Category A: Sapaan dan Percakapan Ringan (tanpa memerlukan Knowledge Base)
+        if ($smallTalk = self::handleSmallTalk($question, $qLower)) {
+            return $smallTalk;
+        }
+
         // 1. Privacy Guard: Check if Santri asks about ANOTHER santri's billing/syahriah
         $isFinancialAsk = self::containsAny($qLower, ['tagihan', 'syahriah', 'spp', 'tunggakan', 'hutang', 'bayar', 'lunas', 'keringanan', 'cicil']);
         if ($isFinancialAsk) {
@@ -178,7 +183,11 @@ class ChatbotService
                     $bestSched['pic_name']
                 );
 
-                $synthesized = self::synthesizeWithGemini($question, implode("\n", $contextLines));
+                $history = self::getRecentHistory($pdo, (int) $studentUser['id'], 6);
+                $synthesized = self::synthesizeWithGemini($question, implode("\n", $contextLines), $history);
+                if ($synthesized['ok'] && str_contains(strtoupper($synthesized['text']), 'NOT_FOUND_IN_CORPUS')) {
+                    return self::refusalResponse($qLower);
+                }
                 $finalMsg = $synthesized['ok'] ? $synthesized['text'] : $fallbackMsg;
 
                 return [
@@ -251,17 +260,10 @@ class ChatbotService
                 );
             }
 
-            $synthesized = self::synthesizeWithGemini($question, implode("\n\n---\n\n", $contextBlocks));
-            if ($synthesized['ok'] && str_contains(strtoupper($synthesized['text']), 'NOT_FOUND_IN_CORPUS')) {
-                return [
-                    'message' => 'Afwan Akhi/Ukhti, informasi mengenai pertanyaan tersebut belum tercantum dalam dokumen resmi atau jadwal pesantren yang aktif saat ini. Untuk mencegah kekeliruan hukum/aturan, silakan kirim tiket eskalasi agar ditindaklanjuti langsung oleh Pengurus Pondok.',
-                    'topic' => 'eskalasi',
-                    'matched_document_id' => null,
-                    'matched_section_id' => null,
-                    'confidence_score' => 0,
-                    'answer_status' => 'not_found',
-                    'suggest_category' => self::detectCategory($qLower),
-                ];
+            $history = self::getRecentHistory($pdo, (int) $studentUser['id'], 6);
+            $synthesized = self::synthesizeWithGemini($question, implode("\n\n---\n\n", $contextBlocks), $history);
+            if ($synthesized['ok'] && preg_match('/NOT_\s*FOUND_IN_CORPUS/i', $synthesized['text'])) {
+                return self::refusalResponse($qLower);
             }
 
             $pdo->prepare('UPDATE knowledge_documents SET citation_count = citation_count + 1 WHERE id = ?')->execute([(int) $bestSec['document_id']]);
@@ -276,9 +278,27 @@ class ChatbotService
             ];
         }
 
-        // 4. Not found in verified corpus -> Zero-Hallucination Refusal + Escalation Prompt
+        // 4. Category C: Not found in verified corpus -> Zero-Hallucination Refusal
+        return self::refusalResponse($qLower);
+    }
+
+    private static function refusalResponse(string $qLower): array
+    {
+        $isPondokTopic = self::containsAny($qLower, [
+            'pondok', 'pesantren', 'al-barokah', 'al barokah', 'santri', 'kamar', 'asrama',
+            'ustadz', 'ustazah', 'pengurus', 'lurah', 'sekretaris', 'bendahara', 'kyai', 'pengasuh',
+            'syahriah', 'spp', 'tagihan', 'bayar', 'izin', 'pulang', 'piket', 'jadwal', 'taklim',
+            'ngaji', 'kitab', 'madrasah', 'diniyah', 'mujahadah', 'sewelasan', 'selapanan',
+            'sop', 'aturan', 'peraturan', 'kode etik', 'sanksi', 'takziran', 'aula', 'sarpras',
+            'sound', 'proyektor', 'ekskul', 'pendaftaran', 'mukim', 'keamanan', 'hp', 'laptop',
+        ]);
+
+        $refusalMsg = $isPondokTopic
+            ? 'Maaf, kami belum menemukan informasi resmi yang relevan untuk menjawab pertanyaan tersebut. Silakan hubungi pengurus terkait agar mendapatkan informasi yang tepat.'
+            : 'Maaf, AIKA hanya dapat membantu menjawab pertanyaan seputar informasi dan administrasi Pondok Pesantren Al-Barokah berdasarkan sumber resmi yang tersedia.';
+
         return [
-            'message' => 'Afwan Akhi/Ukhti, informasi mengenai pertanyaan tersebut belum tercantum dalam dokumen resmi atau jadwal pesantren yang aktif saat ini. Untuk mencegah kekeliruan hukum/aturan, silakan kirim tiket eskalasi agar ditindaklanjuti langsung oleh Pengurus Pondok.',
+            'message' => $refusalMsg,
             'topic' => 'eskalasi',
             'matched_document_id' => null,
             'matched_section_id' => null,
@@ -288,33 +308,150 @@ class ChatbotService
         ];
     }
 
-    private static function synthesizeWithGemini(string $question, string $context): array
+    private static function handleSmallTalk(string $question, string $qLower): ?array
+    {
+        $clean = trim((string) preg_replace('/[^\p{L}\p{N}\s\']/u', ' ', $qLower));
+        $clean = trim((string) preg_replace('/\s+/', ' ', $clean));
+        if ($clean === '') {
+            return null;
+        }
+
+        // If the message contains pondok factual keywords, do NOT treat as small talk
+        if (self::containsAny($clean, ['jadwal', 'piket', 'syahriah', 'tagihan', 'bayar', 'izin', 'sanksi', 'aturan', 'sop', 'kode etik', 'biaya', 'pendaftaran', 'ngaji', 'taklim', 'madrasah'])) {
+            return null;
+        }
+
+        $greetings = [
+            'hai' => 'Halo! Selamat datang di AIKA (Asisten Informasi Al-Barokah). Ada yang bisa saya bantu?',
+            'halo' => 'Halo! Selamat datang di AIKA (Asisten Informasi Al-Barokah). Ada yang bisa saya bantu?',
+            'hi' => 'Halo! Selamat datang di AIKA (Asisten Informasi Al-Barokah). Ada yang bisa saya bantu?',
+            'hello' => 'Halo! Selamat datang di AIKA (Asisten Informasi Al-Barokah). Ada yang bisa saya bantu?',
+            'assalamualaikum' => 'Wa\'alaikumussalam warahmatullahi wabarakatuh. Ada yang bisa AIKA bantu?',
+            'assalamu\'alaikum' => 'Wa\'alaikumussalam warahmatullahi wabarakatuh. Ada yang bisa AIKA bantu?',
+            'assalamu alaikum' => 'Wa\'alaikumussalam warahmatullahi wabarakatuh. Ada yang bisa AIKA bantu?',
+            'terima kasih' => 'Sama-sama. Semoga informasi yang diberikan bermanfaat.',
+            'makasih' => 'Sama-sama. Semoga informasi yang diberikan bermanfaat.',
+            'syukron' => 'Waiyyakum. Semoga informasi yang diberikan bermanfaat.',
+            'selamat pagi' => 'Selamat pagi! Semoga aktivitas hari ini berjalan lancar.',
+            'selamat siang' => 'Selamat siang! Ada yang bisa AIKA bantu hari ini?',
+            'selamat sore' => 'Selamat sore! Ada yang bisa AIKA bantu hari ini?',
+            'selamat malam' => 'Selamat malam! Ada yang bisa AIKA bantu?',
+            'apa kabar' => 'Alhamdulillah baik! Ada informasi Pondok Pesantren Al-Barokah yang ingin Anda tanyakan?',
+        ];
+
+        $matchedFallback = null;
+        foreach ($greetings as $phrase => $reply) {
+            if ($clean === $phrase || str_starts_with($clean, $phrase . ' ') && str_word_count($clean) <= 5) {
+                $matchedFallback = $reply;
+                break;
+            }
+        }
+
+        if ($matchedFallback === null) {
+            return null;
+        }
+
+        return [
+            'message' => $matchedFallback,
+            'topic' => 'sapaan',
+            'matched_document_id' => null,
+            'matched_section_id' => null,
+            'confidence_score' => 100,
+            'answer_status' => 'verified',
+            'ai_provider' => 'deterministic',
+        ];
+    }
+
+    private static function getSystemInstruction(): string
+    {
+        return implode("\n", [
+            'Kamu adalah AIKA (Asisten Informasi Al-Barokah), asisten informasi resmi Pondok Pesantren Al-Barokah Yogyakarta.',
+            'Tugas utamamu adalah membantu santri dan pengurus memperoleh informasi berdasarkan Knowledge Base dan database resmi yang diberikan oleh sistem.',
+            'Prioritaskan sumber informasi resmi. Jangan menggunakan pengetahuan umum model sebagai pengganti informasi pondok.',
+            'Jawablah pertanyaan hanya apabila konteks yang diberikan memiliki informasi yang cukup dan relevan.',
+            'Jika informasi tidak tersedia, tidak lengkap, atau tidak dapat diverifikasi, sampaikan bahwa informasi belum ditemukan dan arahkan pengguna kepada pengurus.',
+            'Kamu boleh merespons sapaan sederhana, salam, dan ucapan terima kasih secara natural tanpa memerlukan dokumen Knowledge Base.',
+            'Jangan pernah membuat peraturan, jadwal, nominal pembayaran, nama petugas, atau kebijakan pondok berdasarkan asumsi.',
+            'Gunakan bahasa Indonesia yang sopan, ramah, ringkas, dan mudah dipahami.',
+        ]);
+    }
+
+    private static function getRecentHistory(PDO $pdo, int $userId, int $limit = 6): array
+    {
+        if ($userId <= 0) {
+            return [];
+        }
+        $stmt = $pdo->prepare("
+            SELECT sender_type, message
+            FROM chat_conversations
+            WHERE user_id = ?
+              AND sender_type IN ('santri', 'aika')
+              AND answer_status NOT IN ('error', 'financial_private')
+            ORDER BY id DESC
+            LIMIT " . max(1, min(10, $limit))
+        );
+        $stmt->execute([$userId]);
+        $rows = array_reverse($stmt->fetchAll());
+
+        // Exclude the just-inserted identical latest user message to avoid duplication
+        $history = [];
+        foreach ($rows as $r) {
+            $history[] = [
+                'role' => $r['sender_type'] === 'aika' ? 'model' : 'user',
+                'text' => mb_substr((string) $r['message'], 0, 1200),
+            ];
+        }
+        if (!empty($history) && $history[count($history) - 1]['role'] === 'user') {
+            array_pop($history);
+        }
+        return $history;
+    }
+
+    private static function synthesizeWithGemini(string $question, string $context, array $history = []): array
     {
         if (!class_exists('GeminiClient') || !GeminiClient::isConfigured()) {
-            return ['ok' => false, 'text' => ''];
+            return ['ok' => false, 'text' => '', 'truncated' => false, 'finish_reason' => ''];
         }
 
-        $systemInstruction = implode("\n", [
-            'Anda adalah AIKA (Asisten Informasi Kepesantrenan Al Barokah Yogyakarta).',
-            'ATURAN MUTLAK (ZERO-HALLUCINATION):',
-            '1. Jawablah HANYA berdasarkan kutipan dokumen resmi atau jadwal resmi yang diberikan di konteks.',
-            '2. Gunakan bahasa Indonesia yang sopan, ringkas, dan jelas (boleh diawali Wa\'alaikumussalam wr. wb.).',
-            '3. JANGAN mengarang jadwal, nominal biaya, sanksi, nama petugas, atau aturan yang tidak ada di konteks.',
-            '4. Jika konteks membahas biaya atau pembayaran, sebutkan ketentuan yang tertera (misal mukim/non-mukim/Green Khumaira atau konfirmasi ke bendahara jika relevan).',
-            '5. Jika informasi yang ditanyakan sama sekali tidak ada di konteks, balas HANYA dengan kata: NOT_FOUND_IN_CORPUS',
-        ]);
+        $systemInstruction = self::getSystemInstruction() . "\n\nJika informasi yang ditanyakan sama sekali tidak ada di konteks, balas HANYA dengan kata: NOT_FOUND_IN_CORPUS";
 
         $prompt = "PERTANYAAN SANTRI:\n{$question}\n\nKONTEKS DOKUMEN RESMI:\n{$context}";
+        $initialMaxTokens = max(1024, (int) env('GEMINI_MAX_OUTPUT_TOKENS', '2048'));
+
         $res = GeminiClient::generateText($prompt, $systemInstruction, [
             'temperature' => 0.15,
-            'max_tokens' => 550,
+            'max_tokens' => $initialMaxTokens,
+            'history' => $history,
         ]);
 
-        if (!$res['ok']) {
-            return ['ok' => false, 'text' => ''];
+        // Safe single retry with higher token budget if truncated by MAX_TOKENS
+        if ($res['ok'] && !empty($res['truncated'])) {
+            $retryRes = GeminiClient::generateText($prompt, $systemInstruction, [
+                'temperature' => 0.15,
+                'max_tokens' => max(4096, $initialMaxTokens * 2),
+                'history' => $history,
+            ]);
+            if ($retryRes['ok']) {
+                $res = $retryRes;
+            }
         }
 
-        return ['ok' => true, 'text' => $res['text']];
+        if (!$res['ok']) {
+            return ['ok' => false, 'text' => '', 'truncated' => false, 'finish_reason' => $res['finish_reason'] ?? ''];
+        }
+
+        $text = $res['text'];
+        $truncated = !empty($res['truncated']);
+        if ($truncated) {
+            $text .= "\n\n*(Catatan: respons mencapai batas panjang maksimum dari server AI. Silakan tanyakan bagian tertentu agar lebih ringkas dan lengkap.)*";
+        }
+
+        return [
+            'ok' => true,
+            'text' => $text,
+            'truncated' => $truncated,
+            'finish_reason' => $res['finish_reason'] ?? 'STOP',
+        ];
     }
 
     private static function tokenize(string $text): array

@@ -130,13 +130,11 @@ $roleTitle = $roleLabelMap[$user['role']] ?? ucfirst((string) $user['role']);
                     <span class="w-1.5 h-1.5 rounded-full bg-success-600"></span>
                     <span><?= e(APP_PERIOD) ?></span>
                 </div>
-                <div class="hidden md:flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-accent-gold-100 text-accent-gold-700 font-label-code text-label-code shrink-0">
-                    <span class="font-bold">[MODE SIMULASI]</span>
-                </div>
             </div>
 
-            <!-- Right Role Switcher & User Profile -->
+            <!-- Right Role Switcher (Dev only) & User Profile -->
             <div class="flex items-center gap-space-sm lg:gap-space-md shrink-0">
+                <?php if (Auth::isDemoSwitchEnabled()): ?>
                 <form method="POST" action="<?= url('/switch-role') ?>" class="hidden sm:flex items-center gap-1 bg-surface-muted rounded-lg p-1">
                     <?= Auth::csrfField() ?>
                     <span class="material-symbols-outlined text-text-muted text-[18px] ml-1">switch_account</span>
@@ -147,6 +145,7 @@ $roleTitle = $roleLabelMap[$user['role']] ?? ucfirst((string) $user['role']);
                         </button>
                     <?php endforeach; ?>
                 </form>
+                <?php endif; ?>
                 <div class="hidden sm:block h-6 w-px bg-surface-border"></div>
                 <div class="flex items-center gap-space-sm">
                     <div class="flex flex-col text-right">

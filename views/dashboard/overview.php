@@ -3,12 +3,12 @@ $user = $currentUser;
 $isBendahara = $user['role'] === 'bendahara';
 ?>
 <div class="flex flex-col w-full space-y-space-lg">
-    <!-- 1. SIMULATION BANNER -->
+    <!-- 1. STATUS BANNER -->
     <?php component('simulation_banner', [
-        'badge' => '[MODE SIMULASI PROTOTIPE]',
-        'title' => 'Data terhubung ke korpus dokumen uji Al Barokah Nov 2026.',
-        'desc' => 'Pesan notifikasi santri dan pengingat piket tersimulasi di database lokal MySQL Laragon dan <strong>tidak mengirimkan pesan WhatsApp nyata</strong> ke nomor wali/santri.',
-        'rightText' => 'Role Aktif: ' . $user['name'] . ' (' . $user['sub_role_label'] . ')',
+        'badge' => 'PORTAL RESMI',
+        'title' => 'Data terhubung ke korpus dokumen aktif Pondok Pesantren Al-Barokah.',
+        'desc' => 'Seluruh jawaban chatbot, jadwal kegiatan, tiket eskalasi, dan pencatatan syahriah tersimpan pada database operasional AIKA.',
+        'rightText' => 'Peran Aktif: ' . $user['name'] . ' (' . $user['sub_role_label'] . ')',
     ]); ?>
 
     <!-- 2. WELCOME HEADER & ACTION STRIP -->

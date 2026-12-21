@@ -3,10 +3,10 @@ $user = $currentUser;
 ?>
 <div class="flex flex-col w-full gap-space-lg">
     <?php component('simulation_banner', [
-        'badge' => '[MODE SIMULASI PROTOTIPE]',
-        'title' => 'Modul Keuangan Syahriah & Pengingat AIKA — Data Uji Terbatas',
-        'desc' => 'Belum terhubung langsung ke AppSheet/Google Sheets atau payment gateway. Persetujuan pengingat hanya tampil pada simulasi akun santri (SCR-01) dan <strong>TIDAK mengirim WhatsApp nyata</strong>.',
-        'rightText' => 'Sandbox Keuangan Aman',
+        'badge' => 'KEUANGAN SYAHRIAH',
+        'title' => 'Modul Keuangan Syahriah & Pengingat Pembayaran',
+        'desc' => 'Pencatatan tagihan dan verifikasi pelunasan disimpan langsung di database. Integrasi gateway WhatsApp dan payment gateway belum dihubungkan (pengingat bersifat draf internal).',
+        'rightText' => 'Pencatatan Manual Aktif',
     ]); ?>
 
     <!-- Header Halaman -->
@@ -16,15 +16,15 @@ $user = $currentUser;
                 <span class="material-symbols-outlined text-[14px]">account_balance_wallet</span>
                 <span>KEUANGAN &amp; SYAHRIAH • Akses Eksklusif Bendahara</span>
             </div>
-            <h1 class="font-headline-md text-headline-md text-text-dominant">Manajemen Tagihan Syahriah &amp; Simulasi Pengingat</h1>
+            <h1 class="font-headline-md text-headline-md text-text-dominant">Manajemen Tagihan Syahriah &amp; Pengingat</h1>
             <p class="font-body-default text-body-default text-text-muted max-w-3xl">
-                Kelola data uji tagihan santri, verifikasi pelunasan tunai/transfer BSI, dan setujui pratinjau pengingat simulasi sebelum ditampilkan ke akun santri.
+                Kelola tagihan syahriah santri, verifikasi pelunasan tunai/transfer BSI, dan siapkan draf pengingat pembayaran.
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-space-sm shrink-0">
             <button type="button" onclick="AIKA.openModal('modal-add-billing')" class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-pure text-text-dominant hover:bg-primary-50 transition-colors shadow-sm font-body-strong text-body-strong">
                 <span class="material-symbols-outlined text-[18px] text-primary-700">add</span>
-                <span>Input Data Uji Tagihan</span>
+                <span>Tambah Tagihan</span>
             </button>
             <button type="button" onclick="submitBatchSimulation()" class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary-700 hover:bg-primary-600 text-on-primary transition-colors shadow-sm font-body-strong text-body-strong">
                 <span class="material-symbols-outlined text-[18px]">send</span>

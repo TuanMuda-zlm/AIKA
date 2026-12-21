@@ -80,31 +80,74 @@ class SantriChatController
         Auth::verifyCsrf();
         $user = Auth::requireAuth();
         $question = trim((string) ($_POST['question'] ?? ''));
+        $isAjax = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')
+            || strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '')) === 'xmlhttprequest';
 
         if ($question === '') {
+            if ($isAjax) {
+                http_response_code(400);
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['ok' => false, 'error' => 'Silakan tulis pertanyaan terlebih dahulu.']);
+                exit;
+            }
             Auth::flash('Pertanyaan Kosong', 'Silakan tulis pertanyaan atau pilih topik cepat terlebih dahulu.', 'warning');
             redirect('/santri?tab=chat');
         }
 
-        $pdo = db();
-        // Save user's question
-        $insUser = $pdo->prepare("INSERT INTO chat_conversations (user_id, sender_type, message, topic, confidence_score, answer_status) VALUES (?, 'santri', ?, 'pertanyaan', 100, 'verified')");
-        $insUser->execute([(int) $user['id'], $question]);
+        try {
+            $pdo = db();
+            // Save user's question
+            $insUser = $pdo->prepare("INSERT INTO chat_conversations (user_id, sender_type, message, topic, confidence_score, answer_status) VALUES (?, 'santri', ?, 'pertanyaan', 100, 'verified')");
+            $insUser->execute([(int) $user['id'], $question]);
+            $userMsgId = (int) $pdo->lastInsertId();
 
-        // Compute grounded answer
-        $result = ChatbotService::answerQuestion($user, $question);
+            // Compute grounded answer
+            $result = ChatbotService::answerQuestion($user, $question);
 
-        // Save AIKA reply
-        $insAi = $pdo->prepare("INSERT INTO chat_conversations (user_id, sender_type, message, topic, matched_document_id, matched_section_id, confidence_score, answer_status) VALUES (?, 'aika', ?, ?, ?, ?, ?, ?)");
-        $insAi->execute([
-            (int) $user['id'],
-            $result['message'],
-            $result['topic'],
-            $result['matched_document_id'],
-            $result['matched_section_id'],
-            $result['confidence_score'],
-            $result['answer_status'],
-        ]);
+            // Save AIKA reply
+            $insAi = $pdo->prepare("INSERT INTO chat_conversations (user_id, sender_type, message, topic, matched_document_id, matched_section_id, confidence_score, answer_status) VALUES (?, 'aika', ?, ?, ?, ?, ?, ?)");
+            $insAi->execute([
+                (int) $user['id'],
+                $result['message'],
+                $result['topic'],
+                $result['matched_document_id'],
+                $result['matched_section_id'],
+                $result['confidence_score'],
+                $result['answer_status'],
+            ]);
+            $aiMsgId = (int) $pdo->lastInsertId();
+
+            if ($isAjax) {
+                header('Content-Type: application/json; charset=utf-8');
+                $nowWib = date('d M H:i') . ' WIB';
+                echo json_encode([
+                    'ok' => true,
+                    'user_message' => [
+                        'id' => $userMsgId,
+                        'message' => $question,
+                        'created_at_wib' => $nowWib,
+                    ],
+                    'ai_message' => [
+                        'id' => $aiMsgId,
+                        'message' => $result['message'],
+                        'topic' => $result['topic'],
+                        'answer_status' => $result['answer_status'],
+                        'created_at_wib' => $nowWib,
+                    ],
+                    'csrf_token' => Auth::csrfToken(),
+                ], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
+        } catch (Throwable $e) {
+            error_log('[AIKA SantriChatController::ask] ' . $e->getMessage());
+            if ($isAjax) {
+                http_response_code(500);
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['ok' => false, 'error' => 'Terjadi gangguan pada server saat memproses pertanyaan. Silakan coba lagi.']);
+                exit;
+            }
+            Auth::flash('Gangguan Server', 'Terjadi kesalahan saat memproses pertanyaan.', 'error');
+        }
 
         redirect('/santri?tab=chat#bottom-thread');
     }
