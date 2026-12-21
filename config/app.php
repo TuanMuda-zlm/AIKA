@@ -32,6 +32,7 @@ if (!function_exists('url')) {
 if (!function_exists('asset')) {
     function asset(string $path): string
     {
-        return base_url() . '/public/assets/' . ltrim($path, '/');
+        $prefix = (getenv('RAILWAY_ENVIRONMENT') || getenv('DB_HOST')) ? '/assets/' : '/public/assets/';
+        return base_url() . $prefix . ltrim($path, '/');
     }
 }
